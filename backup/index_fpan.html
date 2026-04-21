@@ -1,0 +1,2498 @@
+<!DOCTYPE html>
+<html>
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* {
+  box-sizing: border-box;
+}
+
+
+/********** Fullscreen body styling */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+	  background-color: #101F3B; /* Ambrell blue */
+    color: #fff;
+    touch-action: pan-x pan-y; /* Only allow touch scrolling gestures */
+}
+/********** end of body styling */
+
+
+/********** Status indicators across the top of the page */
+.status_container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start; /* Ensure images are aligned at the top */
+  padding-left: 7%; /* 7% space from the left edge */
+  margin-right: 25%; /* Adds 25% space from the right edge */
+  height: 16vh; /* 16% of the viewport height for the image height */
+  position: absolute;
+  top: 3%; /* Ensure the container starts from the top of the page */
+    /*width: 100%;*/
+  width: 66%;
+  
+  /*border: 1px solid red;           /* Temporary border to visually debug */
+}
+.status_container img {
+  height: 100%; /* Image height will be 15% of the viewport height */
+  width: auto; /* Maintains the aspect ratio */
+  object-fit: cover;
+}
+
+#readyImg, #heatOnImg, #faultImg {
+ visibility: hidden; /* Start with images hidden */
+}
+/********** end of status indicator styling*/
+
+
+/********** Start of tab styling */
+.tab_container {
+  display: flex;                    /* Use Flexbox for layout */
+  flex-direction: column;           /* Arrange children (content) in a column */
+  justify-content: space-between;   /* Space content equally from top to bottom */
+  align-items: flex-start;          /* Align content to the start of the container */
+  position: fixed;                  /* Fixed position relative to the viewport */
+  top: 50%;                         /* Start positioning from the vertical center */
+  left: 1.5%;                         /* 5% from the left edge of the viewport */
+  transform: translateY(-50%);      /* Center the container vertically */
+  width: 76%;                       /* Width of the container relative to its parent */
+  /*height: 80%;                      /* Height relative to the viewport height */
+  height: 88%;  
+  padding: 1px 20px;                /* Padding inside the container */
+  background-color: transparent;    /* Transparent background to show underlying content */
+  z-index: 1;                       /* Layer order relative to other content */
+  
+  overflow: hidden;  
+  
+  
+  /*border: 1px solid orange;            /* Temporary border to visually debug positioning */
+}
+
+ .hidden-tab {
+   display: none;   /* Make the hidden tab button invisible */
+}
+
+fieldset {
+    position: absolute;
+    top: 20%;
+    left: 4%;	
+    width: 93%;	
+    box-sizing: border-box; /* Ensures padding and border are included in the width */
+    padding: 20px; /* Adjust this as needed */
+    border: 2px solid #ccc; /* Optional border style */
+	border-radius: 13px;  
+	height: 80%;
+}
+
+.scroll-tab {
+        height: 100%;
+		width: 100%;
+        overflow-y: auto; /* Enables vertical scrolling */
+        padding: 10px;
+}
+
+#timerFieldset {
+  position: absolute;
+  left: 4%;
+	top: 20%;
+	padding: 10px;
+	height: 80%;
+}
+
+#sys2Fieldset {
+    position: absolute;
+    top: 20%;
+	padding: 10px; 
+	/*height: 80%; */
+	height: 80%; 
+}
+/********** end of tab styling */ 
+
+
+/********** start styling the text boxes on the left side of the HOME screen (ave voltage, set-point, ave power, time, and frequency */
+.home_left_container {
+  /* Layout and positioning */
+  display: flex;                     /* Use Flexbox for layout */
+  flex-direction: column;            /* Arrange children in a column */
+  justify-content: space-between;    /* Space children equally from top to bottom */	
+  align-items: center;               /* Center items horizontally */
+  position: fixed;                   /* Fix the container relative to the viewport */
+  top: 58%; 
+  left: 5%;								/* Position 4% from the left edge */
+  transform: translateY(-50%);       /* Center the container vertically. -50% is centered. -40% moves container down. */
+  height: 75%;  
+  width: 43%;
+  z-index: 1;  
+  /*border: 1px solid white;           /* Temporary border to visually debug */
+}
+
+.home_left_lines{
+  padding: 10px;                      /* Padding inside the container */
+  box-sizing: border-box;            /* Include padding in width and height calculations */
+  text-align: left;                  /* Align text to the left */
+  background-color: transparent;     /* Transparent background */
+  color: white;                      /* Text color white */
+  font-family: 'Helvetica Black', Arial, sans-serif; /* Font family Arial with fallback */
+  font-size: 32px;   
+  font-weight: bold;                 /* Bold text for emphasis */
+  width: 100%;
+}
+
+
+#timeElapsed {
+  position: relative;               /* Allows positioning of pseudo-element */
+  padding: 0px;
+  cursor: pointer;                  /* Pointer cursor for hover effect */
+  display: inline-block;            /* Ensure the box wraps only around the content */
+  border: 1px solid white;           /* Temporary border to visually debug */
+  background: linear-gradient(to bottom, #1a66ff, #80aaff); /* Outer gradient for the border */
+  border-radius: 13px;              /* Rounded corners for the outer gradient border */
+  box-sizing: border-box;           /* Ensure the padding is included in the size */
+  border: 5px solid #6699ff;    /* Optional: If you want a solid outer border */
+  width: 90%;
+  margin-left: 0;                   /* Ensure no extra space on the left */
+  margin-right: auto;               /* Prevent it from being centered */
+  text-align: left;                 /* Align content inside to the left */
+
+}
+
+	/* Add hover effect */
+#timeElapsed:hover {
+   background: linear-gradient(to bottom, #80aaff,#1a66ff); /* Outer gradient for the border */
+   border: 7px solid #1a66ff;    /* Optional: If you want a solid outer border */
+}
+
+#timeElapsed:active {
+  background: #1a66ff;     /* Darker background on press */
+}
+
+	/*set_volt is set point*/ 
+#set_volt {
+  position: relative;               /* Allows positioning of pseudo-element */
+  padding: 0px;                    /* Padding inside the box */
+  cursor: pointer;                  /* Pointer cursor for hover effect */
+  display: inline-block;            /* Ensure the box wraps only around the content */
+  border: 1px solid white;           /* Temporary border to visually debug */
+  background: linear-gradient(to bottom, #1a66ff, #80aaff); /* Outer gradient for the border */
+  border-radius: 13px;              /* Rounded corners for the outer gradient border */
+  box-sizing: border-box;           /* Ensure the padding is included in the size */
+  border: 5px solid #6699ff;        /* Optional: If you want a solid outer border */
+  transition: background-color 0.3s ease; /* Smooth transition for hover effect */
+  width: 90%;
+  margin-left: 0;                   /* Ensure no extra space on the left */
+  margin-right: auto;               /* Prevent it from being centered */
+  text-align: left;                 /* Align content inside to the left */
+}
+
+/* Add hover effect */
+#set_volt:hover {
+   background: linear-gradient(to bottom, #80aaff,#1a66ff); /* Outer gradient for the border */
+   border: 5px solid #1a66ff;    /* Optional: If you want a solid outer border */
+}
+
+#set_volt:active {
+  background: #1a66ff;     /* Darker background on press */
+}
+
+	/* HOME screen data in the left column - numbers in large font, descriptions in small font */ 
+.small-home-text {
+line-height: 1;
+margin-top: 0;
+  font-size: .6em;     /* Smaller font size relative to the main text */
+  color: white;         /* Same color as the main text or customize */
+  font-weight: normal;  /* Optional: adjust font weight */
+  line-height: 0em;   /* Adjust line height to reduce spacing */
+  /*border: 1px solid white;    /* Optional: If you want a solid outer border */
+}
+
+.large-home-text {
+  font-size: 32px;      /* Original size for the 420.0 V text */
+  font-weight: bold;
+  line-height: 0em;   /* Adjust line height to reduce spacing */
+  /*border: 1px solid yellow;    /* Optional: If you want a solid outer border */
+}
+/********** end of styling the vertical text boxes on the left side of the HOME screen */
+
+
+
+/********** Start of styling for table in the middle of HOME screen */
+.home_middle_container {
+    /* Layout and positioning */
+    display: flex;                     /* Use Flexbox for layout */
+    flex-direction: column;            /* Arrange children in a column */
+    justify-content: center;           /* Center children vertically */
+    align-items: flex-start;           /* Align children (table) to the left horizontally */
+    position: fixed;                   /* Fix the container relative to the viewport */
+  	top: 55%;	
+	  left: 50%;
+    transform: translateY(-50%);       /* Vertically center the container */
+    
+    /* Styling */
+    background-color: transparent;     /* Transparent background */
+    color: white;                      /* Text color white */
+    font-family: Arial, sans-serif;    /* Font family Arial */
+    font-size: 12px;                   /* Font size 12 pixels */
+    font-weight: bold;                 /* Bold font weight */
+    box-sizing: border-box;            /* Include padding and border in element's width and height */
+    padding: 3px;                      /* Padding inside the container */
+    
+    overflow-x: auto;                  /* Allow horizontal scrolling if needed */
+	  height: 90%;  
+
+    /*border: 1px solid red;            /* Temporary border to visually debug */	
+}
+
+table {
+	width: 100%;
+    border-collapse: collapse;
+}
+
+td {
+    padding: 5px;
+    text-align: left;
+    font-size: 2vw; /* Adjusted font size to be about 35% smaller */
+}
+
+td:first-child {
+    padding-right: 50px; /* Add 100px space after the left column */
+	
+	text-align: right; /* align left column (numerics) to the right */ 
+}
+/********** end of styling for table in the middle of the HOME screen */
+
+
+/********** Start of styling for the right side of the HOME screen*/ 
+.home_right_container {
+  position: fixed;
+  right: 4px;                         /* Positioned 5% from the right edge */
+  width: 25%;                        /* Width of the wrapper is 20% of the viewport */
+  height: 85%;                       /* Height is 80% of the viewport */
+  display: flex;
+  flex-direction: column;            /* Align items vertically */
+  justify-content: space-between;
+  z-index:1;
+  align-items: center;               /* Center horizontally */
+  box-sizing: border-box;            /* Include padding and border in width and height */
+  /*border: 1px solid yellow; /* Temporary border to visually debug */
+}
+
+/* Image container */
+.logo-container {
+  width: 100%;                       /* Image container takes full width of the wrapper */
+  margin-top: 10px;
+  margin-right: 25px;
+  display: flex;
+  justify-content: center;           /* Center the image horizontally */
+  margin-bottom: 10px;               /* Space between image and buttons */
+  /*border: 1px solid white; /* Temporary border to visually debug */
+}
+
+.logo {
+  width: 100%;                        /* Make the logo width equal to the container */
+  height: auto;                      /* Maintain aspect ratio */
+  margin-bottom: 2px;               /* Space between logo and buttons */
+  object-fit: contain;               /* Make sure the logo fits within the defined width */
+  z-index:100;
+}
+
+.tab_button_container {
+  display: flex;                     /* Use Flexbox for layout */
+  align-items: center; 
+  flex-direction: column;            /* Arrange children in a column */
+  justify-content: flex-start;       /* Align items to the top, so logo is on top */
+  /* position: fixed; */     /* Position the container relative to the viewport */ 
+  justify-content: center; 
+  width: 75%;                       /* Make the button container fill the width of the wrapper */
+  height: 100%;
+  z-index:1;
+  margin-top: 0px;                  /* Space between the logo and the buttons */
+  /*border: 1px solid red; /* Temporary border to visually debug */
+}
+
+.tab-button {
+  /*background-color: #4CAF50;         /* Green background */
+  display: flex;
+  align-items: center;
+  background: linear-gradient(to bottom, #e3840b, #ffcc66); /* Orange gradient */
+  color: white;                      /* White text */
+  padding: 10px 10px;                /* Padding around the text */
+  border: none;                      /* No border */
+  cursor: pointer;                   /* Pointer cursor on hover */
+  font-size: 17px;                   /* Font size */            
+  font-weight: bold;
+  transition: background-color 0.3s ease; /* Smooth transition on hover */
+  border-radius: 13px;                /* Rounded corners */
+  width: 100%;                       /* Full width button */
+  box-sizing: border-box;           /* Ensure the padding is included in the size */
+  border: 5px solid #ffcc66;    /* Optional: If you want a solid outer border */
+  margin-top: 5px;  
+  height: 65px;                   /* Fixed height for buttons */ 
+}
+
+.tab-button:hover {
+ background: #FFC300;
+ border: 5px solid #e3840b;
+}
+
+.tab-button:active {
+   background: #e3840b;
+}
+
+ #tab-button-ilock {
+      color: white;
+      padding: 10px 10px;
+      border: none;
+      cursor: pointer;
+      font-size: 17px;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+      animation: color-pulse 1s infinite alternate;
+      border-radius: 13px;
+      width: 100%;
+      box-sizing: border-box;
+      border: 5px solid #f85104;
+      margin-top: 16px;
+      height: 65px;
+    }
+
+    @keyframes color-pulse {
+      0% {
+        background-color: linear-gradient(to bottom, #e3840b, #ffcc66);
+      }
+
+      100% {
+        background-color: #f3250a;
+      }
+    }
+
+.button-image {
+    flex: 1;
+    display: flex;
+    max-width: 50%;
+    justify-content: flex-start; /* horizontal centering */
+    align-items: center;     /* vertical centering (optional) */
+    text-align: center;      /* text alignment */
+    padding-left: 4px;
+    /* border: 1px solid red; */
+}
+
+.button-text {
+    flex: 1;
+    display: flex;
+    max-width: 50%;
+    justify-content: center; /* horizontal centering */
+    align-items: center;     /* vertical centering (optional) */
+    text-align: center;      /* text alignment */
+    padding-right: 30px;
+    padding-top:2px;
+    /* border: 1px solid black; */
+}
+
+/********** end of tab button styling on the right side of the HOME screen*/
+
+
+
+/********** Start Numeric Keypad styling */
+#numericKeypad {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #D2B48C; /* Dark tan background */
+    border: 1px solid #A67B5B; /* Border color that complements the dark tan */
+    padding: 10px;
+    width: auto; /* Adjust width to fit content */
+    z-index: 10000; /* Ensure keypad is on top of other elements */
+}
+
+#numericKeypad div {
+    margin-bottom: 10px; /* Spacing above the input field */
+}
+
+#numericKeypad input[type="text"] {
+    font-size: 32px; /* Increased font size */
+    text-align: center;
+    width: 300px; /* Larger input field */
+    height: 50px; /* Taller input field */
+    background-color: #FFFAF0; /* A lighter tan for the input field for visibility */
+    color: #333; /* Darker text color for contrast */
+    border: 1px solid #A67B5B; /* Border color to match the overall theme */
+}
+
+#numericKeypad button {
+    font-size: 20px; /* Larger text size */
+   /* width: 80px; /* Larger button width */
+    width: 90px; 
+    height: 80px; /* Larger button height */
+   /* margin: 5px; /* Adjust margin as needed */
+   margin: 1px;
+    cursor: pointer;
+    border-radius: 10px; /* Rounded corners for buttons */
+    background-color: #A67B5B; /* A complementary darker shade for buttons */
+    color: white; /* White text for contrast */
+    border: none; /* Removing the border for a cleaner look */
+}
+/*********** end Numeric Keypad styling */ 
+
+
+
+/********** Start of timer controls styling */
+#timer-legend {
+    margin-top: 25px; /* Adjust this value to move the legend down */
+}
+
+.form-columns {
+    display: flex;
+    justify-content: space-between;
+}
+
+.left-column, .right-column {
+    width: 50%; /* Adjust width to fit columns side by side */
+}
+
+.radio-group label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.input-group {
+    margin-bottom: 1px;
+}
+
+.input-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.input-row label {
+    width: 120px;
+    margin-right: 10px;
+    text-align: right;
+	margin-bottom: 1px;
+}
+
+
+input[type="text"] {
+    flex: 0;
+    padding: 0px;
+    border: 1px solid #FFFFFF;
+    border-radius: 0px;
+    background-color: #CCCCCC;
+    color: #000000;
+	margin-bottom: 10px;
+}
+
+
+input[type="radio"] {
+    margin-right: 10px;
+}
+
+input:disabled {
+    background-color: #999999;
+}
+
+.button-group {
+    display: flex;
+    justify-content: space-between;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #FF6600;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #FF4500;
+}
+/********** end of timer controls styling */
+
+
+/********* ANIMATED BORDER STYLING **********/ 
+.border-container {
+    position: relative;
+    width: 100vw; /* Full viewport width */
+    height: 100vh; /* Full viewport height */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.animated-border {
+    border: 12px solid;               /* Set border width and style */
+    position: absolute;               /* Position the border absolutely within its parent */
+    top: 0;                           /* Align to the top of the parent */
+    left: 0;                          /* Align to the left of the parent */
+    width: 100%;                      /* Full width of the parent */
+    height: 100%;                     /* Full height of the parent */
+    box-sizing: border-box;           /* Include border and padding in element's total width and height */
+}
+
+
+    /* flashing border */
+    .border-flashing {
+      animation: borderFlash 0.6s infinite alternate;
+    }
+
+    @keyframes borderFlash {
+      from {
+        border-color: red;
+      }
+
+      to {
+        border-color: transparent;
+      }
+    }
+
+    /* solid border color */
+    .border-solid {
+      border-color: rgb(31, 255, 31);
+    }
+
+    .no-border {
+      border-color: #0b1528;
+    }
+
+    .border-animated-gradient {
+      border-image-slice: 1;
+      animation: gradientAnimation 1.5s linear infinite;
+    }
+
+    @keyframes gradientAnimation {
+      0% {
+        border-image-source: linear-gradient(45deg, yellow, orange, red);
+      }
+
+      50% {
+        border-image-source: linear-gradient(225deg, yellow, orange, red);
+      }
+
+      100% {
+        border-image-source: linear-gradient(405deg, yellow, orange, red);
+      }
+    }
+
+/* end of all border styling */ 
+
+
+</style>
+</head>
+<body>
+
+<div class="animated-border" id="animated-border"> <!-- border around entire screen -->
+  <div class="inner-screen">
+	<!-- status images at the top of the page -->
+	<div class="status_container">
+		<!-- <img src="caution.png" alt="Image 1"> -->
+		<!-- <img src="Ready.png" alt="Ready"> -->
+		<!-- <img src="caution.png" alt="Image 3"> -->
+		<img id="readyImg" src="Ready.png" alt="Ready Image">
+		<img id="heatOnImg" src="Heat_On.png" alt="Heat On Image">
+		<img id="limitImg" src="Caution_Yellow.png" alt="Limit Image">
+    <img id="faultImg" src="Caution_Red.png" alt="Fault Image">
+	</div>
+	
+
+    			
+	<!-- tab selection buttons on right side of HOME page -->
+	
+	<div class="home_right_container">
+ 
+		<div class="logo-container">
+			<!-- <img src="ambrellLogo.png" alt="Logo Image" class="logo"> -->
+			<img src="AMBRELL_LOGO.jpg" alt="Logo Image" class="logo">
+		</div> 
+
+		<div class="tab_button_container">
+		
+			<button class="tab-button" onclick="openTab(event, 'Home')"id="defaultOpen"><div class='button-image'><img src="icons/home_39dp_FFFFFF_FILL0_wght400_GRAD0_opsz40.svg" alt="Home"></div><div class='button-text'>HOME</div></button> 
+		
+			<button class="tab-button" onclick=" openTab(event,'Sys1Cfg');" id="sys1cfg_tab"><div class='button-image'><img src="icons/settings_39dp_FFFFFF_FILL0_wght400_GRAD0_opsz40.svg" alt="System Config"></div><div class='button-text'>SYSTEM CONFIG</div></button>
+			
+		
+			<!-- <button class="tab-button" onclick="openTab(event, 'Sys2Cfg'); "id="sys2cfg_tab">SYS2 CFG</button>  -->
+		
+			<button class="tab-button" onclick="openTab(event, 'WhdCfg'); "id="wrkhdcfg_tab"><div class='button-image'><img src="icons/bottom_app_bar_39dp_FFFFFF_FILL0_wght400_GRAD0_opsz40.svg" alt="Workhead Config"></div><div class='button-text'>WORKHEAD CONFIG</div></button>
+		
+			<button class="tab-button" onclick="openTab(event, 'SysStat')"><div class='button-image'><img src="icons/info_39dp_FFFFFF_FILL0_wght400_GRAD0_opsz40.svg" alt="System Status"></div><div class='button-text'>SYSTEM STATUS</div></button>
+		
+			<button class="tab-button" onclick="openTab(event, 'Faults'); PowerFontSize();" id="faults_tab"><div class='button-image'><img src="icons/warning_39dp_FFFFFF_FILL0_wght400_GRAD0_opsz40.svg" alt="Faults"></div><div class='button-text'>FAULTS</div></button>
+		
+			<button id="tab-button-ilock" onclick="openTab(event, 'IntlockRst'); VoltageFontSize();">INTERLOCK<br> RESET</button>
+		
+			<button class="tab-button" id="hiddenTabButton" onclick="openTab(event, 'HiddenTab')">Hidden Tab</button>
+		</div>
+	</div>
+
+	<!-- HOME page includes text boxes on the left and a table on in the middle -->
+	<div id="Home" class="tab_container">
+		<div class="home_left_container">
+			<div class = "home_left_lines" id="tankVolts">0.0 V</div>
+
+			<div class="home_left_lines" onclick="editValue1('set_volt')" id="set_volt">
+				<span class="large-home-text">50.0 V</span><br><span class="small-home-text">set point</span>
+			</div>
+
+			<div class = "home_left_lines" id="avgPower">0.0 kW</div>
+			<div class = "home_left_lines" onclick="showHiddenTab() "id="timeElapsed">0.0 s</div>
+			
+			
+			
+			
+			<div class = "home_left_lines" id="tuneFreq">0.0 kHz</div>
+		</div>
+	
+	    <div class="home_middle_container" id="home_middle_container">
+			<table>
+				<!-- Numerics on the left. Text on the right. -->
+				<tr><td id="match">100</td><td>% Match</td></tr>
+                <tr><td id="vMax">420</td><td>V Max</td></tr>
+                <tr><td id="whMax">1400</td><td>WHD Max V</td></tr>
+                <tr><td id="whTap">8</td><td>Tap</td></tr>
+				<tr><td id="tempFet">125°F </td><td>FET</td></tr>
+                <tr><td id="tempInlet">115 °F</td><td>Inlet</td></tr>
+				<tr id="PRESSUREIN"><td id="pressureIn">50 PSI</td><td>Pressure In</td></tr>
+				<tr id="PRESSUREOUT"><td id="pressureOut">5 PSI</td><td>Pressure Out</td><tr> 
+                <tr><td id="tempChoke">125 °F</td><td>Choke</td></tr>
+                <tr><td id="tempPrim">127 °F</td><td>Primary</td></tr>
+                <tr><td id="tempSec">130 °F</td><td>Secondary</td></tr>
+			
+				<!-- Text on the left. Numerics on the right. -->
+                <!--  <tr><td>% Match</td><td id="match">0</td></tr> -->
+				<!--  <tr><td>V Max</td><td id="vMax">0</td></tr> -->
+				<!--  <tr><td>WHD Max</td><td id="whMax">0</td></tr> -->
+				<!--  <tr><td>Tap</td><td id="whTap">0</td></tr> -->
+				<!--  <tr><td>FET</td><td id="fet">0</td></tr> -->
+				<!--  <tr><td>Inlet</td><td id="inlet">0</td></tr> -->
+				<!--  <tr><td>Pressure In</td><td id="pressurein">0</td></tr> -->
+				<!--  <tr><td>Pressure Out</td><td id="pressureout">0</td></tr> -->
+				<!--  <tr><td>Choke</td><td id="choke">0</td></tr> -->
+				<!--  <tr><td>Primary</td><td id="primary">0</td></tr> -->
+				<!--  <tr><td>Secondary</td><td id="secondary">0</td></tr> -->
+				
+            </table>	
+		</div>
+	</div>
+
+
+	<!-- SYS1 CFG page -->
+	<div id="Sys1Cfg" class="tab_container">
+		<!-- <h2>SYSTEM 1 CONFIGURATION:</h2> -->
+		<fieldset>
+			<legend>System 1 Configuration:</legend>
+			
+			<div class="scroll-tab">
+			
+				<label for='start_from'>Start From:</label>
+				<select id='start_from' name='start_from'>
+					<option value='local'>Local</option>
+					<option value='remote'>Remote</option>
+					<option value='rs485'>RS485</option>
+				</select><br><br>
+		
+				<label for='start_mode'>Start Mode:</label>
+				<select id='start_mode' name='start_mode'>
+					<option value='2 Button'>2 Button</option>
+					<option value='1 Button'>1 Button</option>
+				</select><br><br>
+	
+				<label for='control_from'>Control From:</label>
+				<select id='control_from' name='control_from'>
+					<option value='local'>Local</option>
+					<option value='analog1_V'>Analog 1 (0-10V)</option>
+					<option value='analog1_mA'>Analog 1 (4-20mAmps)</option>
+					<option value='profileA'>Profile A</option>
+					<option value='profileB'>Profile B</option>
+					<option value='profileC'>Profile C</option>
+					<option value='profileD'>Profile D</option>
+					<option value='profileE'>Profile E</option>
+					<option value='profileF'>Profile F</option>
+					<option value='profileG'>Profile G</option>
+					<option value='profileH'>Profile H</option>
+					<option value='profileI'>Profile I</option>
+					<option value='profileJ'>Profile J</option>
+				</select><br><br>
+	
+				<label for='reset_from'>Reset From:</label>
+				<select id='reset_from' name='start_from'>
+					<option value='local'>Local</option>
+					<option value='remote'>Remote</option>
+					<option value='rs485'>RS485</option>
+				</select><br><br>
+	
+				<label for='disp_percent'>Display %:</label>
+				<select id='disp_percent' name='disp_percent'>
+					<option value='Off'>Off</option>
+					<option value='On'>On</option>
+				</select><br><br>
+	
+				<label for='language'>Language:</label>
+				<select id='language' name='language'>
+					<option value='english'>English</option>
+					<option value='german'>German</option>
+					<option value='spanish'>Spanish</option>
+					<option value='french'>French</option>
+				</select><br><br>
+				
+				<label for="Mov_Avg_Size">Moving Average size:</label>
+				<select id="Mov_Avg_Size" name="Mov_Avg_Size" style="width: 50px;">
+  				<option value='10'>10</option>
+  				<option value='20'>20</option>
+  				<option value='30'>30</option>
+  				<option value='40'>40</option>
+				</select><br><br>
+				
+				<label for="Avg_Algo">Moving Average Algo:</label>
+				<select id="Avg_Algo" name="Avg_Algo" style="width: 75px;">
+  				<option value="EMA">EMA</option>
+  				<option value="LMA">LMA</option>
+				</select><br><br>
+
+				<input id="systemconfig_submit" type="submit" value="Submit" onclick="syscfg_report()">
+			</div>
+		</fieldset>
+	</div>
+
+
+	<!-- SYS2 CFG page -->
+	<div id="Sys2Cfg" class="tab_container">
+		<!-- <h2>SYSTEM 2 CONFIGURATION:</h2> -->
+		<fieldset id="sys2Fieldset">
+			<legend>System 2 Configuration:</legend>
+			
+			<div class="scroll-tab">
+			
+				<form id="nameForm">
+					<div class="input-group">
+						<label for="control_mode">Control Mode 0=Voltage 1=Power:</label>
+						<select id='control_mode' name='control_mode'>
+						<option value='0'>0 </option>
+						<option value='1'>1 </option>
+						</select><br><br>
+					</div><br>
+        
+					<div class="input-group">        
+						<label for="start_freq">Start Frequency (kHz):</label>
+						<input type="text" id="start_freq" readonly name="start_freq" value="25.0" required onclick="editValue1('start_freq')">
+					</div><br>
+        
+					<div class="input-group">
+						<label for="min_freq">Min Frequency (kHz):</label>
+						<input type="text" id="min_freq" readonly name="min_freq" value="15.0" required onclick="editValue1('min_freq')"> 
+					</div><br>
+        
+					<div class="input-group">
+						<label for="max_freq2">Max Frequency (kHz):</label>
+						<input type="text" id="max_freq2" readonly name="max_freq2" value="45.0" required onclick="editValue1('max_freq2')">
+					</div><br>
+        
+					<div class="input-group">
+						<label for="xformer_ratio">Transformer Ratio:</label>
+						<input type="text" id="xformer_ratio" readonly name="xformer_ratio" value="1.14" required onclick="editValue1('xformer_ratio')">
+					</div><br>
+        
+					<div class="input-group">
+						<label for="cap_corner_freq">Capacitor Corner Frequency (kHz):</label>
+						<input type="text" id="cap_corner_freq" readonly name="cap_corner_freq" value="16.0" required onclick="editValue1('cap_corner_freq')">
+					</div><br>
+        
+					<div class="input-group">
+						<label for="max_cap_volt">Max Capacitor Voltage (V):</label>
+						<input type="text" id="max_cap_volt" readonly name="max_cap_volt" value="1400" required onclick="editValue1('max_cap_volt')">
+					</div><br>
+			
+				</form>
+				<input id="systemconfig2_submit" type="submit" value="Submit" onclick="syscfg2_report()">
+			
+			</div>
+			
+		</fieldset>
+	</div>
+
+
+	<!-- WHD CFG page -->
+	<div id="WhdCfg" class="tab_container">
+		<!-- <h2>WORKHEAD CONFIGURATION:</h2> -->
+		<fieldset>
+			<legend>Workhead Configuration:</legend>
+			
+			<div class="scroll-tab">
+			
+				<div class="input-group">
+					<label for="tap">Tap Number:</label>
+					<select id='tap' name='tap'>
+					<option value='8'>8</option>
+					<option value='9'>9</option>
+					<option value='10'>10</option>
+					<option value='11'>11</option>
+					<option value='12'>12</option>
+					<option value='13'>13</option>
+					<option value='14'>14</option>
+					<option value='15'>15</option>
+					<option value='17'>17</option>
+				</select><br><br>
+			
+				<div class="input-group">
+					<label for="max_v">Max Workhead Voltage (V):</label>
+					<input type="number" id="max_v" readonly name="max_v" value=700 required onclick="editValue1('max_v')">
+				</div><br>	
+			
+				<div class="input-group">
+					<label for="max_freq">Cap Rolloff Frequency (KHz):</label>
+					<input type="number" id="max_freq" readonly name="max_freq" value=15.0 required onclick="editValue1('max_freq')">
+				</div><br>
+			
+				<div class="input-group">
+					<label for="max_c_v">Cap Max Voltage @ 40.0kHz (V):</label>
+					<input type="number" id="max_c_v" readonly name="max_c_v" value=700 required onclick="editValue1('max_c_v')">
+				</div><br>
+	
+				<input id="workhead_submit" type="submit" value="Submit" onclick="workheadcfg_report()">
+			
+			</div>
+			
+		</fieldset>
+	</div>
+
+
+	<!-- SYS STAT page -->
+	<div id="SysStat" class="tab_container">
+		<!-- <h2>SYSTEM STATUS:</h2> -->
+		<fieldset>
+			<legend>System Stats:</legend>
+			<div class="scroll-tab"> 
+        Firmware Versions:
+        <div id="main_ver"> v0.0.0 <br><br></div> 
+        <div id="driver_ver"> v0.0.0 <br><br></div> 
+        <div id="io_ver"> v0.0.0 <br><br></div> <br><br>
+				Values from Last Heat Cycle:<br><br>
+				<div id="Stats_power"> Power = 100kW <br><br></div> 
+				<div id="Stats_voltage"> Tank Voltage = 200V <br><br></div> 
+				<div id="Stats_frequency"> Frequency = 20.0kHz <br><br></div> 
+				<div id="Stats_time_on"> Time on = 10 minutes <br><br></div> 
+				<div id="Stats_mains_v"> Mains Voltage = 0V <br><br></div> 
+				<div id="Stats_faults"> No faults were detected <br><br></div> 
+				<div id="Stats_soft_rev"> Software was revised on 11/12/2024 <br><br></div> 
+				<div id="Stats_text"> <br><br></div> 
+			</div>
+		</fieldset>
+	</div>
+	
+	
+	<!-- FAULTS page -->
+	<div id="Faults" class="tab_container">
+		<!-- <h2>FAULTS:</h2> -->
+		<fieldset>
+			<legend>Faults:</legend>
+			<div class="scroll-tab">
+			<div id="Faults_text" style="white-space: pre-line;"> No faults were detected <br><br></div> 
+			<br><br><br>
+			<form id="faultsForm">
+				<div class="input-group">
+					<label for="myCheckbox">Reset Driver PCB:</label>
+					<input type="checkbox" id="myCheckbox" name="myCheckbox" value="0">
+				</div><br>
+			</form>
+			<input id="fault_reset_submit" type="submit" value="Submit" onclick="fault_report()">
+			</div>
+		</fieldset>
+	</div>
+
+
+	<!-- INTERLOCL RST page -->
+	<div id="IntlockRst" class="tab_container">
+		<h2>INTERLOCK RESET:</h2>
+	</div>
+	
+	
+	<!-- TIMER CONFIGURATION page does not have a visible tab. Enter it by clicking on the time (text box) in the HOME screen -->
+	<div id="HiddenTab" class="tab_container">
+		<!-- <h2>TIMER CONFIGURATION:</h2> -->
+		<fieldset id="timerFieldset">
+			<legend id="timer-legend">Timer Settings:</legend>
+			
+			<div class="scroll-tab">
+			
+			<form id="configForm">
+				<div class="form-columns">
+					<div class="left-column">
+						<div class="radio-group">
+							<label><input type="radio" id="counterId" name="mode" value="counter"> COUNTER</label>
+							<label><input type="radio" id="timerId" name="mode" value="timer"> TIMER</label>
+							<!-- TIMER Fields (4 inputs) -->
+							<div id="timerFields" class="input-group">
+								<div class="input-row">
+									<label for="timer_ms">Milliseconds:</label>
+									<input type="number" style="width: 200px;" id="timer_ms" readonly name="timer_ms" min="0"  max = "990" value="0" disabled required onclick="editValue1('timer_ms')">
+								</div>
+								<div class="input-row">
+									<label for="timer_s">Seconds:</label>
+									<input type="number" style="width: 200px;" id="timer_s" readonly name="timer_s" min="0"  max = "59" value="1" disabled required onclick="editValue1('timer_s')">
+								</div>
+								<div class="input-row">
+									<label for="timer_m">Minutes:</label>
+									<input type="number" style="width: 200px;" id="timer_m" readonly name="timer_m" min="0" max="59" value="0" disabled required onclick="editValue1('timer_m')">
+								</div>
+								<div class="input-row">
+									<label for="timer_h">Hours:</label>
+									<input type="number" style="width: 200px;" id="timer_h" readonly name="timer_h" min="0" max="252" value="0" disabled required onclick="editValue1('timer_h')">
+								</div>
+							</div>
+						</div>
+					</div>
+
+                <!-- Right Column (CYCLE) -->
+					<div class="right-column">
+						<div class="radio-group">
+							<label><input type="radio" id="cycleId" name="mode" value="cycle"> CYCLE</label>
+                        <!-- CYCLE Fields (9 inputs) -->
+							<div id="cycleFields" class="input-group">
+								<div class="input-row">
+									<label for="on_cycle_ms">On Milliseconds:</label>
+									<input type="numeric" id="on_cycle_ms" readonly name="on_cycle_ms" min="0"  max = "990" value="0" disabled required onclick="editValue1('on_cycle_ms')">
+								</div>
+								<div class="input-row">
+									<label for="on_cycle_s">On Seconds:</label>
+									<input type="numeric" id="on_cycle_s" readonly name="on_cycle_s" min="0"  max = "59" value="1" disabled required onclick="editValue1('on_cycle_s')">
+								</div>
+								<div class="input-row">
+									<label for="on_cycle_m">On Minutes:</label>
+									<input type="numeric" id="on_cycle_m" readonly name="on_cycle_m" min="0"  max = "59" value="0" disabled required onclick="editValue1('on_cycle_m')">
+								</div>
+								<div class="input-row">
+									<label for="on_cycle_h">On Hours:</label>
+									<input type="numeric" id="on_cycle_h" readonly name="on_cycle_h" min="0" max="252" value="0" disabled required onclick="editValue1('on_cycle_h')">
+								</div>
+								<div class="input-row">
+									<label for="off_cycle_ms">Off Milliseconds:</label>
+									<input type="numeric" id="off_cycle_ms" readonly name="off_cycle_ms" min="0"  max = "990" value="0" disabled required onclick="editValue1('off_cycle_ms')">
+								</div>
+								<div class="input-row">
+									<label for="off_cycle_s">Off Seconds:</label>
+									<input type="numeric" id="off_cycle_s" readonly name="off_cycle_s" min="0"  max = "59" value="1" disabled required onclick="editValue1('off_cycle_s')">
+								</div>
+								<div class="input-row">
+									<label for="off_cycle_m">Off Minutes:</label>
+									<input type="numeric" id="off_cycle_m" readonly name="off_cycle_m" min="0"  max = "59" value="0" disabled required onclick="editValue1('off_cycle_m')">
+								</div>
+								<div class="input-row">
+									<label for="off_cycle_h">Off Hours:</label>
+									<input type="numeric" id="off_cycle_h" readonly name="off_cycle_h" min="0" max="252" value="0" disabled required onclick="editValue1('off_cycle_h')">
+								</div>
+								<div class="input-row">
+									<label for="heat_cycles">HEAT Cycles:</label>
+									<input type="numeric" id="heat_cycles" readonly name="heat_cycles" min="2" max="65000" value="2"disabled required onclick="editValue1('heat_cycles')">
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+    
+			</form>
+			<div class="button-group">
+				<button type="submit" onclick="timer_report()">Submit</button> 
+				<button type="button" onclick="resetForm()">Cancel</button>
+			</div>
+			
+			</div>
+ 
+		</fieldset>
+	</div>
+	
+	<!-- Numeric Keypad -->
+	<div id="numericKeypad">
+		<div>Enter value:</div>
+		<input type="text" id="numValue" />
+		<br>
+		<button onclick="keypadInput('1')">1</button>
+		<button onclick="keypadInput('2')">2</button>
+		<button onclick="keypadInput('3')">3</button><br>
+		<button onclick="keypadInput('4')">4</button>
+		<button onclick="keypadInput('5')">5</button>
+		<button onclick="keypadInput('6')">6</button><br>
+		<button onclick="keypadInput('7')">7</button>
+		<button onclick="keypadInput('8')">8</button>
+		<button onclick="keypadInput('9')">9</button><br>
+		<button onclick="keypadInput('0')">0</button>
+		<button onclick="keypadInput('.')">.</button>
+		<button onclick="clearInput()">C</button><br>
+		<button onclick="cancelKeypad()">Cancel</button>
+		<button onclick="submitValue()">OK</button>
+		<button onclick="backspace()">B</button>
+	</div>
+	
+	</div>  <!-- inner screen -->
+</div>  <!-- animated border -->
+
+
+
+<script>
+
+//********** Example to show or hide status indicators. The controller will send status. 
+showImage("readyImg");
+showImage("heatOnImg");
+showFaultImage("Caution_Yellow.png");
+showFaultImage("Caution_Red.png");
+hideImage("readyImg");
+hideImage("heatOnImg");
+hideImage("faultImg");
+//********** end of example to show and hide status indicators
+
+
+//********** Example to show how to set the lower case timer mode on left side of the HOME page. The controller will send the time_mode
+let time_mode = "counter";
+//********** end of time_mode example 
+
+
+//********** Examples of displaying time
+//let time_display = "0.0 s";
+let time_display = "000d: 00h: 00m 00.00s";
+//document.getElementById('timeElapsed').innerHTML = '<span class="large-home-text">' + time_display + '</span> ' + '<span class="small-home-text">' + time_mode + '</span>';
+
+document.getElementById('timeElapsed').innerHTML = 
+	'<span class="large-home-text">' + time_display + '</span><br>' + 
+	'<span class="small-home-text">' + time_mode + '</span><br>';
+//********** end of timer examples
+
+
+//********** Example to show how to change Voltage and Power font sizes on the HOME screen. Power control font is large when in power control. Voltage font is large in voltage control. 
+// reminder: remove test code that allows interlock reset and the faults tab to change font sizes
+VoltageFontSize();  // makes voltage large and power small
+PowerFontSize();	// makes power large and voltage small
+DefaultFontSize();	// makes power and voltage both small
+//********** end of font examples
+
+
+//********** Example to set temperature units to F or C
+let datatempSec = "101";
+let tempUnits = ' °F';
+//document.getElementById('tempSec').textContent = datatempSec + tempUnits;
+//tempUnits = ' °C';
+//document.getElementById('tempSec').textContent = data.tempSec + tempUnits;
+//********** end of temperature units code
+
+let previous_ilock_fault = 0;
+let previous_ilock_reset_req = 0; 
+
+
+//********** Example of sending text strings with line breaks to the SYS STAT tab or the FAULTS tab
+//document.getElementById('Faults_text').innerHTML = "<br>Fault 1 detected<br><br>Fault 2 detected<br><br>Fault 3 detected<br><br>Fault 4 detected<br><br>Fault 5 detected<br><br>Fault 6 detected<br><br>Fault 7 detected";
+//document.getElementById('Faults_text').innerHTML += "<br><br>New Fault detected";
+//openTab(null, 'Faults');
+
+//document.getElementById('Stats_text').innerHTML = "<br>SYS STAT line 1<br><br>SYS STAT line 2<br><br>SYS STAT line 3<br><br>SYS STAT line 4<br><br>SYS STAT line 5<br><br>SYS STAT line 6<br><br>SYS STAT line 7";
+//********** End of example
+
+var ilock_fault = 0; 
+var ilock_reset_req = 0;
+var status_ind = 0; 
+
+var isWebSocketInitialized = false; // Flag to check if WebSocket is initialized
+var isFirstTimeEntryDone = false;   // variable to make changes during bootup which should occur only 1 time
+
+//Reference voltages with respective to Tap value
+var REF_VOLTAGE_FOE_TAP_8  = 420;
+var REF_VOLTAGE_FOE_TAP_9  = 475;
+var REF_VOLTAGE_FOE_TAP_10  = 540;
+var REF_VOLTAGE_FOE_TAP_11  = 585;
+var REF_VOLTAGE_FOE_TAP_12  = 650;
+var REF_VOLTAGE_FOE_TAP_13  = 705;
+var REF_VOLTAGE_FOE_TAP_14  = 755;
+var REF_VOLTAGE_FOE_TAP_15  = 810;
+var REF_VOLTAGE_FOE_TAP_17  = 930;
+
+// Setpoint object
+const setPoint = {
+  volt: 0,
+
+  // Set the new voltage
+  setVolt(newVolt) {
+    this.volt = newVolt;
+  },
+
+  // Retrieve the voltage value
+  getVolt() {
+    return this.volt;
+  }
+};
+
+const timer = {
+  timer_ms : 0,
+  timer_s  : 0,
+  timer_m  : 0,
+  timer_h  : 0,
+  on_cycle_ms: 0,
+  on_cycle_s: 0,
+  on_cycle_m: 0,
+  on_cycle_h: 0,
+  off_cycle_ms: 0,
+  off_cycle_s: 0,
+  off_cycle_m: 0,
+  off_cycle_h: 0,
+  heat_cycles: 0,
+  timer_mode: 0, 
+
+
+  getTimerMs() {
+    return this.timer_ms;
+  },
+
+  getTimerS() {
+    return this.timer_s;
+  },
+
+ getTimerM() {
+    return this.timer_m;
+  },
+
+  getTimerH() {
+    return this.timer_h;
+  },
+
+  getOnCycleMs() {
+    return this.on_cycle_ms;
+  },
+  getOnCycleS() {
+    return this.on_cycle_s;
+  },
+  getOnCycleM() {
+    return this.on_cycle_m;
+  },
+  getOnCycleH() {
+    return this.on_cycle_h;
+  },
+
+  getOffCycleMs() {
+    return this.off_cycle_ms;
+  },
+  getOffCycleS() {
+    return this.off_cycle_s;
+  },
+  getOffCycleM() {
+    return this.off_cycle_m;
+  },
+  getOffCycleH() {
+    return this.off_cycle_h;
+  },
+
+  getHeatCycles() {
+    return this.heat_cycles;
+  },
+
+  getTimerMode() {
+    return this.timer_mode;
+  },
+
+  setTimerMs (timer_ms){
+    this.timer_ms = timer_ms;
+  },
+
+  setTimerS(timer_s){
+    this.timer_s = timer_s;
+  },
+
+  setTimerM (timer_m){
+    this.timer_m = timer_m;
+  },
+
+  setTimerH (timer_h){
+    this.timer_h = timer_h;
+  },
+  setOnCycleS(on_cycle_s) {
+      this.on_cycle_s = on_cycle_s;
+  },
+
+  setOnCycleMs(on_cycle_ms) {
+      this.on_cycle_ms = on_cycle_ms;
+  },
+
+  setOnCycleM(on_cycle_m) {
+      this.on_cycle_m = on_cycle_m;
+  },
+
+  setOnCycleH(on_cycle_h) {
+      this.on_cycle_h = on_cycle_h;
+  },
+
+  setOffCycleMs(off_cycle_ms) {
+      this.off_cycle_ms = off_cycle_ms;
+  },
+
+  setOffCycleS(off_cycle_s) {
+      this.off_cycle_s = off_cycle_s;
+  },
+
+  setOffCycleM(off_cycle_m) {
+      this.off_cycle_m = off_cycle_m;
+  },
+
+  setOffCycleH(off_cycle_h) {
+      this.off_cycle_h = off_cycle_h;
+  },
+
+  setHeatCycles(heat_cycles) {
+      this.heat_cycles = heat_cycles;
+  },
+
+  setTimerMode(timer_mode) {
+      this.timer_mode = timer_mode;
+  }
+
+
+};
+
+
+
+// hide or show status images at the top of the page 
+function showImage(imageId) {
+    document.getElementById(imageId).style.visibility = 'visible'; // or 'inline' depending on your layout
+}
+
+function showFaultImage(imageName) {
+    var imgElement = document.getElementById("faultImg");
+    imgElement.src = imageName;  // Set the new image source
+    imgElement.style.visibility = "visible";  // Make sure the image is visible
+}
+
+function hideImage(imageId) {
+    document.getElementById(imageId).style.visibility = 'hidden';
+}
+// end of code to show or hide status images at the top of the page
+
+function readDisplayText(displayId){
+  const el = document.getElementById(displayId);
+  if (!el){
+    console.error(`No element with id "${el}"`);
+    return NaN;
+  }
+  const raw = el.textContent.trim();
+  console.log(`Raw Text: "${raw}"`);
+
+  const textVal = parseFloat(raw);
+  return isNaN(textVal) ? 0 : textVal;
+}
+
+/* Start of keypad code */ 
+var currentEditingValueId = '';
+
+// const setPointValue = document.getElementById('set_volt').innerText;
+
+function editValue1(valueId) {
+  let currentValue = 0;
+  let keypad = document.getElementById('numericKeypad');
+  let numValue = document.getElementById('numValue');
+
+  if (valueId === 'set_volt')
+  {
+    currentValue = setPoint.getVolt();
+  }
+  else
+  {
+    currentValue = document.getElementById(valueId).value;
+  }
+
+  currentEditingValueId = valueId;
+
+  numValue.value = currentValue; // Set current value in the input field
+  keypad.style.display = 'block'; // Show the keypad
+ 
+  // Remove readonly to allow custom input
+  document.getElementById(valueId).removeAttribute('readonly');
+  document.getElementById(valueId).focus();
+
+  // Prevent default OS keyboard from appearing
+  setTimeout(() => {
+	document.getElementById(valueId).setAttribute('readonly', true);
+  }, 100);
+  
+}
+
+function keypadInput(value) {
+  var input = document.getElementById('numValue');
+  input.value += value;
+}
+
+function clearInput() {
+  var input = document.getElementById('numValue');
+  input.value = '';
+}
+
+
+function submitValue() {
+  var keypad_input = document.getElementById('numValue');
+  const ele = document.getElementById(currentEditingValueId);
+  let clamped_val       = Number(keypad_input.value);
+
+  if (currentEditingValueId) 
+  {
+    if (document.getElementById(currentEditingValueId).tagName === 'INPUT') 
+    {
+      if (ele.hasAttribute('min') && ele.hasAttribute('max'))
+      {
+        const min = Number(ele.min);
+        const max = Number(ele.max);
+
+        if (ele.value === '' && isNaN(clamped_val))
+        {
+          ele.value = "";
+          return;
+        }		
+
+        if (clamped_val < min)
+        {
+          clamped_val = min;
+        }
+        if (clamped_val > max)
+        {
+          clamped_val = max;
+        }
+
+        if (clamped_val !== Number(ele.value))
+        {		
+          ele.value = clamped_val;
+        }
+      }
+      else
+      {
+        ele.value = clamped_val;
+      }
+    } 
+    else {
+      document.getElementById(currentEditingValueId).textContent = parseFloat(keypad_input.value).toFixed(1);
+    }
+    if (currentEditingValueId === 'set_volt') {
+    	// Limiting the Power input value to 50 not more than that.
+    	const controlModeValue = document.getElementById('control_mode').value;
+    	if(controlModeValue == 1)
+    	{
+			//rounding up the value
+    		keypad_input.value = Math.round(Number(keypad_input.value));
+    		if(keypad_input.value > 50) keypad_input.value = 50;
+    		home_report(keypad_input.value);
+    	}
+    	else if(controlModeValue == 0)
+    	{ 
+			// the Input setpoint value should be based on the Tap value
+			// it shouldn't be more than reference voltage of the 'tap' value
+			var tapValue = document.getElementById('tap').value;
+			if(tapValue==8)
+			{
+				if(keypad_input.value>REF_VOLTAGE_FOE_TAP_8) 
+				{
+					keypad_input.value=REF_VOLTAGE_FOE_TAP_8;
+				}
+			}
+			else if(tapValue==9)
+			{
+				if(keypad_input.value>REF_VOLTAGE_FOE_TAP_9) 
+				{
+					keypad_input.value=REF_VOLTAGE_FOE_TAP_9;
+				}
+			}
+			else if(tapValue==10)
+			{
+				if(keypad_input.value>REF_VOLTAGE_FOE_TAP_10) 
+				{
+					keypad_input.value=REF_VOLTAGE_FOE_TAP_10;
+				}
+			}
+			else if(tapValue==11)
+			{
+				if(keypad_input.value>REF_VOLTAGE_FOE_TAP_11) 
+				{
+					keypad_input.value=REF_VOLTAGE_FOE_TAP_11;
+				}
+			}
+			
+			else if(tapValue==12)
+			{
+				if(keypad_input.value>REF_VOLTAGE_FOE_TAP_12) 
+				{
+					keypad_input.value=REF_VOLTAGE_FOE_TAP_12;
+				}
+			}
+			else if(tapValue==13)
+			{
+				if(keypad_input.value>REF_VOLTAGE_FOE_TAP_13) 
+				{
+					keypad_input.value=REF_VOLTAGE_FOE_TAP_13;
+				}
+			}
+			
+			else if(tapValue==14)
+			{
+				if(keypad_input.value>REF_VOLTAGE_FOE_TAP_14) 
+				{
+					keypad_input.value=REF_VOLTAGE_FOE_TAP_14;
+				}
+			}
+			else if(tapValue==15)
+			{
+				if(keypad_input.value>REF_VOLTAGE_FOE_TAP_15) 
+				{
+					keypad_input.value=REF_VOLTAGE_FOE_TAP_15;
+				}
+			}
+			else if(tapValue==17)
+			{
+				if(keypad_input.value>REF_VOLTAGE_FOE_TAP_17) 
+				{
+					keypad_input.value=REF_VOLTAGE_FOE_TAP_17;
+				}
+			}
+			else
+			{
+				keypad_input.value=100;
+			}
+			
+		  setPoint.setVolt(keypad_input.value);
+		  home_report(setPoint.getVolt());
+		}
+    }
+    document.getElementById('numericKeypad').style.display = 'none';
+  }
+}
+
+function cancelKeypad() {
+  document.getElementById('numericKeypad').style.display = 'none';
+}
+
+function backspace() {
+  var input = document.getElementById('numValue');
+  input.value = input.value.slice(0, -1);
+}
+/* End of keypad code */ 
+
+/* Code to open tabs when they are clicked */
+function openTab(evt, tabName) {
+  var i, tabButtons;
+  
+  document.getElementById('numericKeypad').style.display = 'none'; 
+  
+  tab_container = document.getElementsByClassName("tab_container");
+  for (i = 0; i < tab_container.length; i++) {
+    tab_container[i].style.display = "none";
+  }
+  
+  tabButtons = document.getElementsByClassName("tab-button");
+  for (i = 0; i < tabButtons.length; i++) {
+    tabButtons[i].className = tabButtons[i].className.replace(" active", "");
+  }
+  
+  document.getElementById(tabName).style.display = "block";
+  if (evt) {
+    evt.currentTarget.className += " active";
+  } else {
+    document.querySelector(`button[onclick="openTab(event, 'Home')"]`).className += " active";
+  }
+
+  if( tabName === 'Sys1Cfg')
+  {
+	getRequestSysCfgHandler('http://192.168.5.102/system-1-configuration.cgi');
+  }
+
+  if(tabName === 'Sys2Cfg')
+  {
+	getRequestSys2CfgHandler('http://192.168.5.102/system-2-configuration.cgi');
+  }
+
+  if (tabName === 'IntlockRst') {
+    intlock_report();
+  }
+
+  if (tabName === 'WhdCfg') {
+	 getRequestWrkHdCfgHandler('http://192.168.5.102/workhead-configuration.cgi')
+  }
+
+  if (tabName === 'Faults') {
+     document.getElementById("myCheckbox").checked = false;    // always uncheck box when form is opened
+  }
+  
+  if (tabName === 'Home' && !isWebSocketInitialized) {
+    initWebSocket();
+	  getRequestHome('http://192.168.5.102/home-configuration.cgi');
+	  getRequestTimer('http://192.168.5.102/timer-configuration.cgi');
+    isWebSocketInitialized = true; // Set the flag to true after initializing WebSocket
+  }
+
+  if (tabName === "HiddenTab")
+  {
+	getRequestTimer('http://192.168.5.102/timer-configuration.cgi')
+  }
+  
+  document.getElementById('hiddenTabButton').style.display = "none";  // hides the tab
+}
+/* End of code to open tabs */ 
+
+let socket = null;
+// let intervalId = null;
+
+/* Initialize WebSocket and define a function to receive WebSocket data */ 
+function initWebSocket() 
+{
+    if (!window.WebSocket)
+    {
+      logToConsole('<span style="color: red;"><strong>Error:</strong> This browser does not have support for WebSocket</span>');
+      return;
+    }
+
+	if (socket)
+	{
+        console.log("Closing existing WebSocket before reconnecting...");
+        socket.onopen = null;
+        socket.onmessage = null;
+        socket.onclose = null;
+        socket.onerror = null;
+        socket.close(); // Close the old WebSocket		
+	}
+
+	const wsUri = "ws://192.168.5.102/home";
+	console.log("Creating a new WebSocket connection...");
+  	socket = new WebSocket(wsUri);
+
+  	socket.onopen = function(event) {
+    	console.log("WebSocket connection opened");
+    	socket.send("open");
+    };
+
+  	socket.onmessage = function(event) {
+		// console.log("Message received: " + event.data);
+		const data = JSON.parse(event.data);
+
+		document.getElementById('avgPower').textContent = data.avgPower + " kW";
+		
+		document.getElementById('tankVolts').textContent = data.tankVolts + " V";
+    console.log("Tank volts: " + data.tankVolts);
+		
+		time_display = parseFloat(data.timeElapsed).toFixed(2)+ ' s';
+		
+		// document.getElementById('timeElapsed').innerHTML = '<span class="large-home-text">' + time_display + '</span> <span class="small-home-text">counter</span>';
+		
+		document.getElementById('timeElapsed').innerHTML = '<span class="large-home-text">' + time_display + '</span> ' + '<span class="small-home-text">' + time_mode + '</span>';
+		
+		document.getElementById('tuneFreq').textContent = parseFloat(data.tuneFreq).toFixed(2) + ' kHz';
+		
+		document.getElementById('match').textContent = data.match + ' %';
+		
+		document.getElementById('vMax').textContent = data.vMax;
+		
+		document.getElementById('whMax').textContent = data.whMax;
+		
+		document.getElementById('whTap').textContent = data.whTap;
+		
+		//document.getElementById('tempFet').textContent = data.tempFet + tempUnits;
+		
+		document.getElementById('tempFet').textContent = data.tempFet;
+		
+		document.getElementById('tempInlet').textContent = data.tempInlet + ' °F';
+		
+		document.getElementById('pressureIn').textContent = data.pressureIn + ' PSI';
+		
+		document.getElementById('pressureOut').textContent = data.pressureOut + ' PSI';
+		
+		//document.getElementById('tempChoke').textContent =  data.tempChoke + ' °F';
+		
+		//document.getElementById('tempPrim').textContent =  data.tempPrim + ' °F';
+		
+		//document.getElementById('tempSec').textContent =  data.tempSec + ' °F';
+		
+		document.getElementById('tempChoke').textContent = data.tempChoke + '[ ' + data.tempChoke_Thermist + ']°F';
+		
+		document.getElementById('tempPrim').textContent = data.tempPrim + '[ '+ data.tempPrim_Thermist + ']°F';
+		
+		document.getElementById('tempSec').textContent = data.tempSec + '[ '+ data.tempSec_Thermist + ']°F';
+		
+		document.getElementById('Faults_text').innerHTML = data.Faults_text;
+		
+		document.getElementById('Stats_text').innerHTML = data.Stats_text;
+
+    document.getElementById('io_ver').textContent = data.io_ver;
+
+    document.getElementById('driver_ver').textContent = data.driver_ver;
+
+       document.getElementById('main_ver').textContent = data.main_ver;
+
+		//read interlock faults - do this before reading non-interlock faults
+		
+		const faultMessages = {
+		0: "",
+		"01": "24Vdc that powers the safety circuit is missing. Check J7 pins 1 and 2 on the Control PCB. - ERROR SAFETY_24V_MON",
+		"02": "Display E-STOP is open. Check J6 pins 1 and 2 on the Control PCB. - ERROR DISP_ESTOP",
+		"03": "Local E-STOP is open. Check J9 pins 1 and 2 on the Control PCB. - ERROR LOCAL_ESTOP",
+		"04": "SYSTEM DOOR is open. Check J11 pins 1 and 2 on the Control PCB. - ERROR SYSTEM_DOOR",
+		"05": "External E-STOP is open. Check TB1 pins 7-8 and TB3 pins 16-17 on the Customer IO PCB. - ERROR EXT_ESTOP",
+		"06": "Workhead interlock is open. Check TB2 pins 7-8 on the Customer IO PCB. - ERROR WHD_ILOCK",
+		"07": "Low water flow in Workhead Caps (Flow Switch #1)",
+		"08": "Low water flow in Workhead Coil (Flow Switch #2)",
+		"09": "Low water flow in Workhead Caps (Flow Switch #1)  && Workhead Coil (Flow Switch #2)",
+		"10": "Low incoming water pressure",
+		"11": "Low differential water pressure",
+		"12": "Warning - High incoming water pressure",
+		"13": "Warning - Low Differential water pressure "
+		};
+
+// Example: ilock_fault is an array of 100 numbers
+		var ilock_fault = data.ilock_fault;		 
+		var faultMessagesToShow = "";
+		let pressureInYellow = false;
+		let pressureOutYellow = false;
+    let pressureInRed = false;
+    let pressureOutRed = false;
+		
+		
+		for (var i = 0; i < ilock_fault.length; i+=2) {
+		
+		  	// Convert numbers to strings and pad with 0
+		    var firstDigit = ilock_fault[i].toString().padStart(1, '0');
+		    var secondDigit = ilock_fault[i+1].toString().padStart(1, '0');
+		    
+		     // Concatenate to form a code string
+    		var code = firstDigit + secondDigit;
+
+			  if (code == "11") {
+            pressureInRed = true;
+            pressureOutRed = true;
+        } else if (code === "12") {
+            pressureInYellow = true;
+        } else if (code === "13") {
+            pressureInYellow = true;
+            pressureOutYellow = true;
+        }
+        
+			
+		  // Check if code exists in faultMessages
+		    if (faultMessages.hasOwnProperty(code)) {
+                  faultMessagesToShow += faultMessages[code] + "\n";
+		    } else {
+		        faultMessagesToShow += `Unknown fault detected for code ${code} Please check the system \n`;
+		    }
+		}
+		
+		 
+		if (faultMessagesToShow.trim() === "") {
+		  faultMessagesToShow = "No faults detected.";
+		}
+		 
+		 // Apply colors after loop
+		document.getElementById("PRESSUREIN").style.color =
+        pressureInRed ? "red" :
+        pressureInYellow ? "yellow" :
+        "white";
+
+    document.getElementById("PRESSUREOUT").style.color =
+        pressureOutRed ? "red" :
+        pressureOutYellow ? "yellow" :
+        "white";
+
+		 
+		document.getElementById("Faults_text").textContent  = faultMessagesToShow;
+
+		
+		// Only open the Faults tab if there's a new fault message (not for ilock_fault 0 or repeated faults)
+		if (ilock_fault !== 0 && ilock_fault != previous_ilock_fault && ilock_reset_req == 0) {
+			openTab(null, 'Faults');
+		}
+
+
+		// Update the previous_ilock_fault to the current value for the next check
+		previous_ilock_fault = ilock_fault;
+		//End of reading interlock faults
+
+    //read interlock reset  
+    ilock_reset_req = data.ilock_reset_req;
+    if (ilock_reset_req == 0) {
+      document.getElementById("tab-button-ilock").style.setProperty("display", "none"); // hide the interlock reset tab button
+    } else if (ilock_reset_req == 1) {
+      document.getElementById("tab-button-ilock").style.setProperty("display", "block"); // show the interlock reset tab button
+      document.getElementById('Faults_text').innerHTML = "<br>An Interlock reset is required to resume heating<br>";
+      if (previous_ilock_reset_req == 0) {
+        openTab(null, 'Faults');
+      }
+    }
+    previous_ilock_reset_req = ilock_reset_req;
+
+    // Read status indicators
+    const status_ind = data.status_ind;
+    const border = document.getElementById("animated-border");
+
+		(status_ind & 1) ? showImage("readyImg") : hideImage("readyImg");
+		(status_ind & 2) ? showImage("heatOnImg") : hideImage("heatOnImg");
+		(status_ind & 4) ? showImage("faultImg") : hideImage("faultImg");
+		(status_ind & 8) ? showImage("limitImg") : hideImage("limitImg");
+		
+    // ----- BORDER LOGIC -----
+    border.classList.remove("border-solid", "border-flashing", "border-animated-gradient", "no-border");
+
+    if (status_ind & 4) {
+      // FAULT = flashing
+      border.classList.add("border-flashing");
+    }
+    else if (status_ind & 2) {
+      // HEAT ON = gradient animation
+      border.classList.add("border-animated-gradient");
+    }
+    else if (status_ind & 1) {
+      // READY = solid green border
+      border.classList.add("border-solid");
+    }
+    else {
+      // Default state (no status) = no border (class)
+      border.classList.add("no-border");
+    }
+  }; // end of onmessage
+
+  	socket.onerror = function(error) {
+    	console.log("WebSocket error: " + error);
+  	};
+
+  	socket.onclose = function(event) {
+		console.log("WebSocket disconnected. Reconnecting in 3 second(s)...");
+		setTimeout(initWebSocket, 3000);
+    };
+}
+
+/* HOME tab sends a report when the user submits a set_volt (set point) **/ 
+function home_report(value) {
+    const data = { set_volt: value };
+
+    postJsonWithHandling('http://192.168.5.102/home-configuration.cgi', data);
+	
+	//Update the home page with the user entered value and it will automatically comes to the controller and store in Dstore 
+	updateHomePageVisual();
+	// *************end debug ******************************* //
+}
+/* End of HOME tab report **/ 
+
+/* SYS1 CFG tab sends a report when the user clicks submit  **/ 
+function syscfg_report() {
+    const data = {
+        start_from: document.getElementById('start_from').value,
+        start_mode: document.getElementById('start_mode').value,
+        control_from: document.getElementById('control_from').value,
+        reset_from: document.getElementById('reset_from').value,
+        disp_percent: document.getElementById('disp_percent').value,
+        language: document.getElementById('language').value,
+        Mov_Avg_Size: document.getElementById('Mov_Avg_Size').value,
+        Avg_Algo: document.getElementById('Avg_Algo').value,
+    };
+
+    postJsonWithHandling('http://192.168.5.102/system-1-configuration.cgi', data);
+	
+	console.log("start_from",document.getElementById('start_from').value);
+	console.log("start_mode",document.getElementById('start_mode').value);
+	console.log("control_from",document.getElementById('control_from').value);
+	console.log("reset_from",document.getElementById('reset_from').value);
+	console.log("disp_percent",document.getElementById('disp_percent').value);
+	console.log("language",document.getElementById('language').value);
+	console.log("Mov_Avg_Size",document.getElementById('Mov_Avg_Size').value);
+	console.log("Avg_Algo",document.getElementById('Avg_Algo').value);
+	openTab(null, 'Home'); // Switch to the HOME tab after sending the report
+}
+/* End of SYS1 CFG tab report **/ 
+
+
+
+/* SYS2 CFG tab sends a report when the user clicks submit  **/ 
+function syscfg2_report() {
+console.log("in sys2 report");
+    const data = {
+        control_mode: document.getElementById('control_mode').value,
+        start_freq: document.getElementById('start_freq').value,
+        min_freq: document.getElementById('min_freq').value,
+        max_freq2: document.getElementById('max_freq2').value,
+        xformer_ratio: document.getElementById('xformer_ratio').value,
+        cap_corner_freq: document.getElementById('cap_corner_freq').value,
+        max_cap_volt: document.getElementById('max_cap_volt').value,
+    };
+
+    postJsonWithHandling('http://192.168.5.102/system-2-configuration.cgi', data);
+	
+	console.log("control_mode",document.getElementById('control_mode').value);
+	console.log("start_freq",document.getElementById('start_freq').value);
+	console.log("min_freq",document.getElementById('min_freq').value);
+	console.log("max_freq2",document.getElementById('max_freq2').value);
+	console.log("xformer_ratio",document.getElementById('xformer_ratio').value);
+	console.log("cap_corner_freq",document.getElementById('cap_corner_freq').value);
+	console.log("max_cap_volt",document.getElementById('max_cap_volt').value);
+	
+	//Update the home page data with the user entered data
+	updateHomePageVisual();
+	openTab(null, 'Home'); // Switch to the HOME tab after sending the report
+}
+/* End of SYS2 CFG tab report **/ 
+
+
+
+/* Timer tab (is activated by clicking on time in the HOME tab) sends a report when the user clicks submit  **/ 
+function timer_report() {
+  const timerData = {
+    timer_ms: document.getElementById('timer_ms').value,
+    timer_s: document.getElementById('timer_s').value,
+    timer_m: document.getElementById('timer_m').value,
+    timer_h: document.getElementById('timer_h').value,
+    timer_mode: document.querySelector('input[name="mode"]:checked').value,                           
+  };
+
+  const cycleData = {
+    on_cycle_ms: document.getElementById('on_cycle_ms').value,
+    on_cycle_s: document.getElementById('on_cycle_s').value,
+    on_cycle_m: document.getElementById('on_cycle_m').value,
+    on_cycle_h: document.getElementById('on_cycle_h').value,
+    off_cycle_ms: document.getElementById('off_cycle_ms').value,
+    off_cycle_s: document.getElementById('off_cycle_s').value,
+    off_cycle_m: document.getElementById('off_cycle_m').value,
+    off_cycle_h: document.getElementById('off_cycle_h').value,
+    heat_cycles: document.getElementById('heat_cycles').value,
+    timer_mode: document.querySelector('input[name="mode"]:checked').value, 
+  };
+
+  const counterData = {   
+    timer_mode: document.querySelector('input[name="mode"]:checked').value, 
+  }
+
+  const counterOption = document.getElementById('counterId');
+  const timerOption = document.getElementById('timerId');
+  const cycleOption = document.getElementById('cycleId');
+
+  if (counterOption.checked)
+  {
+    postJsonWithHandling('http://192.168.5.102/timer-configuration.cgi', counterData);
+  }
+  
+  if (timerOption.checked) {
+    timer.setTimerMs(timerData.timer_ms);
+    timer.setTimerS(timerData.timer_s);
+    timer.setTimerM(timerData.timer_m);
+    timer.setTimerH(timerData.timer_h);
+    timer.setTimerMode(timerData.timer_mode);
+
+    postJsonWithHandling('http://192.168.5.102/timer-configuration.cgi', timerData);    
+  }
+
+  if (cycleOption.checked) {
+    timer.setOnCycleMs(cycleData.on_cycle_ms);
+    timer.setOnCycleS(cycleData.on_cycle_s);
+    timer.setOnCycleM(cycleData.on_cycle_m);
+    timer.setOnCycleH(cycleData.on_cycle_h);
+
+    timer.setOffCycleMs(cycleData.off_cycle_ms);
+    timer.setOffCycleS(cycleData.off_cycle_s);
+    timer.setOffCycleM(cycleData.off_cycle_m);
+    timer.setOffCycleH(cycleData.off_cycle_h);
+    timer.setHeatCycles(cycleData.heat_cycles);
+    timer.setTimerMode(cycleData.timer_mode);
+
+    postJsonWithHandling('http://192.168.5.102/timer-configuration.cgi', cycleData);
+  }
+
+  const timeOption = document.querySelector('input[name="mode"]:checked').value;
+  time_mode = timeOption;
+
+	console.log("timer_ms",document.getElementById('timer_ms').value);
+	console.log("timer_s",document.getElementById('timer_s').value);
+	console.log("timer_m",document.getElementById('timer_m').value);
+	console.log("timer_h",document.getElementById('timer_h').value);
+	console.log("on_cycle_ms",document.getElementById('on_cycle_ms').value);
+	console.log("on_cycle_s",document.getElementById('on_cycle_s').value);
+	console.log("on_cycle_m",document.getElementById('on_cycle_m').value);
+	console.log("on_cycle_h",document.getElementById('on_cycle_h').value);
+	console.log("off_cycle_ms",document.getElementById('off_cycle_ms').value);
+	console.log("off_cycle_s",document.getElementById('off_cycle_s').value);
+	console.log("off_cycle_m",document.getElementById('off_cycle_m').value);
+	console.log("off_cycle_h",document.getElementById('off_cycle_h').value);
+	console.log("heat_cycles",document.getElementById('heat_cycles').value);
+	console.log("timer_mode",document.querySelector('input[name="mode"]:checked').value);  
+
+	openTab(null, 'Home'); // Switch to the HOME tab after sending the report
+}
+/* End of Timer tab report **/ 
+
+
+
+/* WHD CFG tab sends a report when the user clicks submit  **/ 
+function workheadcfg_report() {
+    const data = {
+        tap: document.getElementById('tap').value,
+        max_v: document.getElementById('max_v').value,
+        max_freq: document.getElementById('max_freq').value,
+        max_c_v: document.getElementById('max_c_v').value,
+		};
+
+    postJsonWithHandling('http://192.168.5.102/workhead-configuration.cgi', data);
+	
+	console.log("tap",document.getElementById('tap').value);
+	console.log("max_v",document.getElementById('max_v').value);
+	console.log("max_freq",document.getElementById('max_freq').value);
+	console.log("max_c_v",document.getElementById('max_c_v').value);
+	openTab(null, 'Home'); // Switch to the HOME tab after sending the report
+}
+/* End of WHD CFG tab report **/
+
+
+
+/* FAULTS tab sends a report when the user clicks submit  **/ 
+function fault_report() {
+console.log("in fault report");
+const checkboxValue = document.getElementById("myCheckbox").checked ? 1 : 0;
+    const data = {
+		reset_drivers: checkboxValue,
+    };
+    postJsonWithHandling('http://192.168.5.102/faults.cgi', data);
+	
+	console.log("reset_drivers",checkboxValue);
+	openTab(null, 'Home'); // Switch to the HOME tab after sending the report
+}
+/* End of FAULTS tab report **/
+
+
+
+
+/* Clicking the INTLOCK RST tab sends a report  **/ 
+function intlock_report() {
+    const data = { action: 'interlock_reset' };
+    postJsonWithHandling('http://192.168.5.102/intlock-reset.cgi', data);
+    openTab(null, 'Home'); // Switch to the HOME tab after sending the report
+	
+	console.log("data.action: ",data.action);
+}
+/* End of INTLOCK RST tab report **/
+
+
+
+/* Function to show hidden tab content (timer configuration) */
+function showHiddeeentab_container() {
+      document.getElementById("hiddenTabButton").click();
+	  document.querySelector('input[name="mode"]:checked').value = 'counter';
+   }
+   
+function showHiddenTab() {
+  document.getElementById('hiddenTabButton').style.display = 'block';
+  
+  openTab(null, 'HiddenTab');
+}
+/* End of hidden tab code */ 
+
+/*
+* Function which will update the power and voltage positinos on the GUI
+* based on the Control mode value the chnages will occur
+*/
+function updateHomePageVisual() {
+
+	getRequestHome('http://192.168.5.102/home-configuration.cgi');
+    const controlModeValue = document.getElementById('control_mode').value;
+
+    const tankVolts = document.getElementById('tankVolts');
+    const setVolt = document.getElementById('set_volt');
+    const avgPower = document.getElementById('avgPower');
+
+    const parentContainer = tankVolts.parentNode;
+
+    if (controlModeValue == 1) {
+        // Power mode
+
+        parentContainer.insertBefore(avgPower, tankVolts);
+        parentContainer.insertBefore(setVolt, tankVolts);
+    } else if (controlModeValue == 0){
+         //Voltage mode
+
+        parentContainer.insertBefore(tankVolts, avgPower);
+        parentContainer.insertBefore(setVolt, avgPower);
+    }
+}
+
+
+/* Send data (typically reports) to the control board ***/ 		
+async function postJsonWithHandling(url, data) {
+
+	try {
+        const response = await fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data),
+        });
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+    } catch (error) {
+        console.error('Error:', error);
+    }
+
+}
+/* End of code to send data to the control board ***/ 	
+
+async function getRequestTimer(url){
+    try {
+        const response = await fetch(url, {
+            method: "GET",
+            headers: { 'Content-Type': 'application/json' }
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+
+        const jsonData = await response.json();
+        console.log("Parsed JSON:", jsonData);
+
+        // Define a mapping of expected element IDs and JSON properties
+        const fields = ["timer_ms", "timer_s", "timer_m", "timer_h", "on_cycle_ms", "on_cycle_s", "on_cycle_m", "on_cycle_h", "off_cycle_ms", "off_cycle_s", "off_cycle_m", "off_cycle_h", "heat_cycles", "timer_mode"];
+        
+        fields.forEach(field => {
+			if (field === "timer_mode"){
+				document.querySelectorAll('input[name="mode"]').forEach(radio=> {
+					if (radio.value === (jsonData[field] ?? "")) {
+						radio.checked = true;
+						time_mode = jsonData[field];
+						radio.dispatchEvent(new Event('change'));
+					}
+				})
+			}
+      const element = document.getElementById(field);
+      if (element) {
+          element.value  = jsonData[field] ?? 0; 
+          timer[field]   = jsonData[field];
+      }
+
+
+
+      });
+
+    } catch (error) {
+        console.error("Fetch or JSON error:", error);
+    }
+}	
+
+
+async function getRequestHome(url){
+	
+	//if calling this function is 1st time then try to read the sys2cfg page bcoz control mode is in that page only
+	if(isFirstTimeEntryDone==false)
+	{
+		getRequestSys2CfgHandler('http://192.168.5.102/system-2-configuration.cgi');
+	}
+  getRequestWrkHdCfgHandler('http://192.168.5.102/workhead-configuration.cgi')
+  let jsonData = null;
+  try {
+    const response = await fetch(url, {
+      method: "GET",
+      headers: { "Content-Type": "application/json" }
+    });
+
+    if (!response.ok){
+      throw new Error(`HTTP error! Status: ${response.status}`);
+    }
+
+    jsonData = await response.json();
+    console.log("Parsed json", jsonData);
+   // Set Volt
+    setPoint.setVolt(jsonData.set_volt);
+    console.log("GET Request Home - Set Volt: ", jsonData.set_volt);
+
+	const controlModeValue = document.getElementById('control_mode').value;
+	if(isFirstTimeEntryDone==false)
+	{
+		const tankVolts = document.getElementById('tankVolts');
+	    const setVolt = document.getElementById('set_volt');
+	    const avgPower = document.getElementById('avgPower');
+	
+	    const parentContainer = tankVolts.parentNode;
+	
+	    if (controlModeValue == 1) {
+	        // Power mode
+			document.getElementById('set_volt').innerHTML = '<span class="large-home-text">' + jsonData.set_volt + " kW" + '</span> <span class="small-home-text">set point</span>';
+	        parentContainer.insertBefore(avgPower, tankVolts);
+	        parentContainer.insertBefore(setVolt, tankVolts);
+	    } else if (controlModeValue == 0){
+	         //Voltage mode
+			document.getElementById('set_volt').innerHTML = '<span class="large-home-text">' + jsonData.set_volt + " V" + '</span> <span class="small-home-text">set point</span>';
+	        parentContainer.insertBefore(tankVolts, avgPower);
+	        parentContainer.insertBefore(setVolt, avgPower);
+	    }
+	}
+	else
+	{
+		if(controlModeValue==0)
+		{
+			//Voltage mode
+			document.getElementById('set_volt').innerHTML = '<span class="large-home-text">' + jsonData.set_volt + " V" + '</span> <span class="small-home-text">set point</span>';
+		}
+		else if(controlModeValue==1)
+		{
+			// Power mode
+			document.getElementById('set_volt').innerHTML = '<span class="large-home-text">' + jsonData.set_volt + " kW" + '</span> <span class="small-home-text">set point</span>';
+		}	
+	}
+	isFirstTimeEntryDone=true;
+    
+    } catch (error) {
+        console.error("Fetch or JSON error:", error);
+        return null;
+    }		
+}
+
+async function getRequestSysCfgHandler(url) {
+    try {
+        const response = await fetch(url, {
+            method: "GET",
+            headers: { 'Content-Type': 'application/json' }
+        });
+
+        if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+
+        const jsonData = await response.json();
+        console.log("Parsed JSON:", jsonData);
+
+        // Define a mapping of expected element IDs and JSON properties
+        const fields = ["start_from", "start_mode", "control_from", "reset_from", "disp_percent", "language","Avg_Algo","Mov_Avg_Size"];
+    
+        fields.forEach(field => {
+            const element = document.getElementById(field);
+            if (element) {
+                element.value = jsonData[field] ?? ""; // Use default empty string if property is missing
+            }
+
+        });
+    } catch (error) {
+        console.error("Fetch or JSON error:", error);
+    }
+}
+
+async function getRequestSys2CfgHandler(url)
+{
+	const response = await fetch(url,
+	{
+		method : "GET",
+		headers: 
+		{
+			'Content-Type' : 'application/json',
+		},
+	})
+	.then (response => response.text())
+	.then (jsonText =>
+	{
+		try
+		{
+			console.log('Raw Response:', jsonText);
+			return jsonText ? JSON.parse(jsonText) : {};
+		}
+		catch(error)
+		{
+			console.log("jSON Parsing Error:", error);
+			return {};
+		}
+	})
+	.then(jsonData => 
+	{
+		console.log("Parsed JSON:", jsonData);
+		document.getElementById('control_mode').value = jsonData.control_mode;
+		document.getElementById('start_freq').value = jsonData.start_freq;
+		document.getElementById('min_freq').value = jsonData.min_freq;
+		document.getElementById('max_freq2').value = jsonData.max_freq2;
+		document.getElementById('xformer_ratio').value = jsonData.xformer_ratio;
+		document.getElementById('cap_corner_freq').value = jsonData.cap_corner_freq;
+		document.getElementById('max_cap_volt').value = jsonData.max_cap_volt;
+	})
+	.catch(error =>
+	{
+		console.error('Fetch error',error);
+	}) 
+}	/* End of  getSys2CfgHandler */
+
+/* Initialize the default tab and WebSocket  */ 
+document.getElementById("defaultOpen").click();
+if (!isWebSocketInitialized) {
+  initWebSocket();
+  isWebSocketInitialized = true;
+}
+/* End of initialization code */ 
+
+async function getRequestWrkHdCfgHandler(url)
+{
+	const response = await fetch(url,
+	{
+		method : "GET",
+		headers: 
+		{
+			'Content-Type' : 'application/json',
+		},
+	})
+	.then (response => response.text())
+	.then (jsonText =>
+	{
+		try
+		{
+			console.log('Raw Response:', jsonText);
+			return jsonText ? JSON.parse(jsonText) : {};
+		}
+		catch(error)
+		{
+			console.log("JSON Parsing Error:", error);
+			return {};
+		}
+	})
+	.then(jsonData => 
+	{
+		console.log("Parsed JSON:", jsonData);
+		document.getElementById('tap').value = jsonData.tap;
+		document.getElementById('max_v').value = jsonData.max_v;
+		document.getElementById('max_freq').value = jsonData.max_freq;
+		document.getElementById('max_c_v').value = jsonData.max_c_v;
+
+	})
+	.catch(error =>
+	{
+		console.error('Fetch error',error);
+	}) 
+}	/* End of work head config get request handler */
+
+async function getRequestFaultsHandler(url)
+{
+	const response = await fetch(url,
+	{
+		method : "GET",
+		headers: 
+		{
+			'Content-Type' : 'application/json',
+		},
+	})
+	.then (response => response.text())
+	.then (jsonText =>
+	{
+		try
+		{
+			console.log('Raw Response:', jsonText);
+			return jsonText ? JSON.parse(jsonText) : {};
+		}
+		catch(error)
+		{
+			console.log("JSON Parsing Error:", error);
+			return {};
+		}
+	})
+	.then(jsonData => 
+	{
+		console.log("Parsed JSON:", jsonData);
+		document.getElementById('myCheckbox').value = jsonData.myCheckbox;
+	})
+	.catch(error =>
+	{
+		console.error('Fetch error',error);
+	}) 
+}	/* End of faults handler */
+
+/* Start of code for timer configuration */
+document.querySelectorAll('input[name="mode"]').forEach((radio) => {
+    radio.addEventListener('change', function () {
+        const timerFields = document.getElementById('timerFields').querySelectorAll('input');
+        const cycleFields = document.getElementById('cycleFields').querySelectorAll('input');
+
+        if (this.value === 'counter') {
+            disableFields(timerFields);
+            disableFields(cycleFields);
+        } else if (this.value === 'timer') {
+            enableFields(timerFields);
+            disableFields(cycleFields);
+            document.getElementById('timer_ms').value =   timer.getTimerMs();
+            document.getElementById('timer_s').value  =   timer.getTimerS();
+            document.getElementById('timer_m').value  =   timer.getTimerM();
+            document.getElementById('timer_h').value  =   timer.getTimerH();
+
+            console.log("Timer Event: ");
+            console.log("Milliseconds:", timer.getTimerMs());
+            console.log("Seconds:", timer.getTimerS());
+            console.log("Minutes:", timer.getTimerM());
+            console.log("Hours:", timer.getTimerH());
+
+        } else if (this.value === 'cycle') {
+            disableFields(timerFields);
+            enableFields(cycleFields);
+            document.getElementById('on_cycle_ms').value  =  timer.getOnCycleMs();
+            document.getElementById('on_cycle_s').value   =  timer.getOnCycleS();
+            document.getElementById('on_cycle_m').value   =  timer.getOnCycleM();
+            document.getElementById('on_cycle_h').value   =  timer.getOnCycleH();
+            document.getElementById('off_cycle_ms').value =  timer.getOffCycleMs();
+            document.getElementById('off_cycle_s').value  =  timer.getOffCycleS();
+            document.getElementById('off_cycle_m').value  =  timer.getOffCycleM();
+            document.getElementById('off_cycle_h').value  =  timer.getOffCycleH();
+            document.getElementById('heat_cycles').value  =  timer.getHeatCycles();
+
+            
+            console.log("On Cycle:");
+            console.log("  Milliseconds:", timer.getOnCycleMs());
+            console.log("  Milliseconds Value:", document.getElementById('on_cycle_ms').value);
+            console.log("  Seconds:", timer.getOnCycleS());
+            console.log("  Minutes:", timer.getOnCycleM());
+            console.log("  Hours:", timer.getOnCycleH());
+
+            console.log("Off Cycle:");
+            console.log("  Milliseconds:", timer.getOffCycleMs());
+            console.log("  Seconds:", timer.getOffCycleS());
+            console.log("  Minutes:", timer.getOffCycleM());
+            console.log("  Hours:", timer.getOffCycleH());
+
+            console.log("Heat Cycles:", timer.getHeatCycles());
+
+        }
+    });
+});
+
+function disableFields(fields) {
+    fields.forEach((field) => {
+        field.disabled = true;
+        field.value = '';
+    });
+}
+
+function enableFields(fields) {
+    fields.forEach((field) => {
+        field.disabled = false;
+    });
+}
+
+function resetForm() {
+    document.getElementById('configForm').reset();
+    disableFields(document.getElementById('timerFields').querySelectorAll('input'));
+    disableFields(document.getElementById('cycleFields').querySelectorAll('input'));
+}
+/* End of code for timer configuration */
+
+
+
+/* Start of flashing boarder */
+/* !!comment out setFlashInterval function to use the gradiant border instead of the flashing red border */ 
+let setFlashInterval = setInterval(function() {
+  
+	if(0){
+		/* Example of activating a flashing red border*/
+		var element = document.getElementById('animated-border');
+		if (animatedBorder.classList.contains("standby_solid")) {
+            animatedBorder.classList.remove("standby_solid");
+			animatedBorder.classList.add("flashing");
+        } 
+		else if (animatedBorder.classList.contains("flashing")) {
+			 element.classList.toggle('flashing'); 
+        }else {
+            animatedBorder.classList.add("flashing");
+        }
+	}
+	
+	if (1){
+		/* Example of activating a solid green border*/
+		var element = document.getElementById('animated-border');
+		if (animatedBorder.classList.contains("flashing")) {
+			animatedBorder.classList.remove("flashing");
+			animatedBorder.classList.add("standby_solid");
+        } 
+		else if (animatedBorder.classList.contains("standby_solid")) {
+			 ; 
+        }else {
+            animatedBorder.classList.add("standby_solid");
+        }
+	}
+  
+	/* when the controller sends heat on / heat off status, use that in place of the simple if(0) and if(1) shown above */ 
+  
+}, 500); /* flash every 500 msec */
+/* End of flashing border */ 
+
+
+/* Change font size for actual volts and actual power */
+function VoltageFontSize() {
+  var element = document.getElementById("tankVolts");
+  var newFontSize = 70;
+  element.style.fontSize = newFontSize + "px";
+  
+  element = document.getElementById("avgPower");
+  newFontSize = 32;
+  element.style.fontSize = newFontSize + "px";
+}
+
+function PowerFontSize() {
+  var element = document.getElementById("tankVolts");
+  var newFontSize = 32;
+  element.style.fontSize = newFontSize + "px";
+  
+  element = document.getElementById("avgPower");
+  newFontSize = 70;
+  element.style.fontSize = newFontSize + "px";
+}
+
+function DefaultFontSize() {
+  var element = document.getElementById("tankVolts");
+  var newFontSize = 32;
+  element.style.fontSize = newFontSize + "px";
+  
+  element = document.getElementById("avgPower");
+  newFontSize = 32;
+  element.style.fontSize = newFontSize + "px";
+}
+/* End of code to change font size for actual volts and actual power */
+
+//********** Example to test interlock fault - remove before release
+// ilock_fault = 0; 
+const faultMessages = {
+    0: "",
+    1: "<br>24Vdc that powers the safety circuit is missing. Check J7 pins 1 and 2 on the Control PCB. - ERROR SAFETY_24V_MON<br>",
+    2: "<br>Display E-STOP is open. Check J6 pins 1 and 2 on the Control PCB. - ERROR DISP_ESTOP<br>",
+    3: "<br>Local E-STOP is open. Check J9 pins 1 and 2 on the Control PCB. - ERROR LOCAL_ESTOP<br>",
+    4: "<br>SYSTEM DOOR is open. Check J11 pins 1 and 2 on the Control PCB. - ERROR SYSTEM_DOOR<br>",
+    5: "<br>External E-STOP is open. Check TB1 pins 7-8 and TB3 pins 16-17 on the Customer IO PCB. - ERROR EXT_ESTOP<br>",
+    6: "<br>Workhead interlock is open. Check TB2 pins 7-8 on the Customer IO PCB. - ERROR WHD_ILOCK<br>"
+	};
+
+	//ilock_fault = data.ilock_fault;
+	let faultMessage = ilock_fault == 0 ? "" : faultMessages[ilock_fault] || "<br>Unknown fault detected. Please check the system.<br>";
+
+	document.getElementById('Faults_text').innerHTML = faultMessage;
+
+	// Only open the Faults tab if there's a fault message (not for ilock_fault 0)
+	if (ilock_fault !== 0) {
+		openTab(null, 'Faults');
+	}
+	
+//********** End of example
+
+//********** Example to test ilock reset - remove before release	
+	ilock_reset_req = 0; 
+	if (ilock_reset_req == 0){
+	} else if (ilock_reset_req == 1){
+		document.getElementById('Faults_text').innerHTML = "<br>An Interlock reset is required to resume heating<br>";
+		openTab(null, 'Faults');
+	}
+//*********** End of example 
+
+//********** Example to test status images - remove before release	
+	status_ind = 0;
+	(status_ind & 1) ? showImage("readyImg") : hideImage("readyImg");
+	(status_ind & 2) ? showImage("heatOnImg") : hideImage("heatOnImg");
+	(status_ind & 4) ? showImage("faultImg") : hideImage("faultImg");
+	(status_ind & 8) ? showImage("limitImg") : hideImage("limitImg");
+//*********** End of example 
+	
+
+  console.log('Running lookup…');
+  const el = document.getElementById('setPointValue');
+  console.log('Found element?', el);
+  if (el) console.log('Text content:', el.textContent);
+
+
+</script>
+
+</body>
+</html> 

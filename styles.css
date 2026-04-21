@@ -1,0 +1,1014 @@
+* {
+    box-sizing: border-box;
+}
+
+.no-select { /* Prevent text selection */
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/********** Fullscreen body styling */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #101F3B;
+    /* Ambrell blue */
+    color: #fff;
+    touch-action: pan-x pan-y;
+    /* Only allow touch scrolling gestures */
+}
+
+/********** end of body styling */
+
+
+/********** Status indicators across the top of the page */
+.status_container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    /* Ensure images are aligned at the top */
+    padding-left: 7%;
+    /* 7% space from the left edge */
+    margin-right: 25%;
+    /* Adds 25% space from the right edge */
+    height: 16vh;
+    /* 16% of the viewport height for the image height */
+    position: absolute;
+    top: 3%;
+    /* Ensure the container starts from the top of the page */
+    /*width: 100%;*/
+    width: 66%;
+    /*border: 1px solid red;           /* Temporary border to visually debug */
+}
+
+.status_container img {
+    height: 100%;
+    /* Image height will be 15% of the viewport height */
+    width: auto;
+    /* Maintains the aspect ratio */
+    object-fit: cover;
+}
+
+#readyImg,
+#heatOnImg,
+#faultImg {
+    visibility: hidden;
+    /* Start with images hidden */
+}
+
+/********** end of status indicator styling*/
+
+
+/********** Start of tab styling */
+.tab_container {
+    display: flex;
+    /* Use Flexbox for layout */
+    flex-direction: column;
+    /* Arrange children (content) in a column */
+    justify-content: space-between;
+    /* Space content equally from top to bottom */
+    align-items: flex-start;
+    /* Align content to the start of the container */
+    position: fixed;
+    /* Fixed position relative to the viewport */
+    top: 50%;
+    /* Start positioning from the vertical center */
+    left: 1.5%;
+    /* 5% from the left edge of the viewport */
+    transform: translateY(-50%);
+    /* Center the container vertically */
+    width: 76%;
+    /* Width of the container relative to its parent */
+    /*height: 80%;                      /* Height relative to the viewport height */
+    height: 88%;
+    padding: 1px 20px;
+    /* Padding inside the container */
+    background-color: transparent;
+    /* Transparent background to show underlying content */
+    z-index: 1;
+    /* Layer order relative to other content */
+
+    overflow: hidden;
+
+
+    /*border: 1px solid orange;            /* Temporary border to visually debug positioning */
+}
+
+.hidden-tab {
+    display: none;
+    /* Make the hidden tab button invisible */
+}
+
+fieldset {
+    position: absolute;
+    top: 20%;
+    left: 4%;
+    width: 93%;
+    box-sizing: border-box;
+    /* Ensures padding and border are included in the width */
+    padding: 20px;
+    /* Adjust this as needed */
+    border: 2px solid #ccc;
+    /* Optional border style */
+    border-radius: 13px;
+    height: 80%;
+}
+
+fieldset legend {
+    font-size: 18px;
+    font-style: italic;
+    padding: 0 10px;
+}
+
+.scroll-tab {
+    height: 100%;
+    width: 100%;
+    overflow-y: auto;
+    /* Enables vertical scrolling */
+    padding: 10px;
+}
+
+#timerFieldset {
+    position: absolute;
+    left: 4%;
+    top: 20%;
+    padding: 10px;
+    height: 80%;
+}
+
+#sys2Fieldset {
+    position: absolute;
+    top: 20%;
+    padding: 10px;
+    /*height: 80%; */
+    height: 80%;
+}
+
+/********** end of tab styling */
+
+
+/********** start styling the text boxes on the left side of the HOME screen (ave voltage, set-point, ave power, time, and frequency */
+.home_left_container {
+    /* Layout and positioning */
+    display: flex;
+    /* Use Flexbox for layout */
+    flex-direction: column;
+    /* Arrange children in a column */
+    justify-content: space-between;
+    /* Space children equally from top to bottom */
+    align-items: center;
+    /* Center items horizontally */
+    position: fixed;
+    /* Fix the container relative to the viewport */
+    top: 58%;
+    left: 5%;
+    /* Position 4% from the left edge */
+    transform: translateY(-50%);
+    /* Center the container vertically. -50% is centered. -40% moves container down. */
+    height: 75%;
+    width: 43%;
+    z-index: 1;
+    /*border: 1px solid white;           /* Temporary border to visually debug */
+}
+
+.home_left_lines {
+    padding: 10px;
+    /* Padding inside the container */
+    box-sizing: border-box;
+    /* Include padding in width and height calculations */
+    text-align: left;
+    /* Align text to the left */
+    background-color: transparent;
+    /* Transparent background */
+    color: white;
+    /* Text color white */
+    font-family: 'Helvetica Black', Arial, sans-serif;
+    /* Font family Arial with fallback */
+    font-size: 32px;
+    font-weight: bold;
+    /* Bold text for emphasis */
+    width: 100%;
+}
+
+
+#timeElapsed {
+    position: relative;
+    /* Allows positioning of pseudo-element */
+    padding: 0px;
+    cursor: pointer;
+    /* Pointer cursor for hover effect */
+    display: inline-block;
+    /* Ensure the box wraps only around the content */
+    /* border: 1px solid white;           Temporary border to visually debug */
+    background: linear-gradient(to bottom, #1a66ff, #80aaff);
+    /* Outer gradient for the border */
+    border-radius: 13px;
+    /* Rounded corners for the outer gradient border */
+    box-sizing: border-box;
+    /* Ensure the padding is included in the size */
+    border: 5px solid #6699ff;
+    /* Optional: If you want a solid outer border */
+    width: 90%;
+    margin-left: 0;
+    /* Ensure no extra space on the left */
+    margin-right: auto;
+    /* Prevent it from being centered */
+    text-align: left;
+    /* Align content inside to the left */
+
+}
+
+/* Add hover effect */
+#timeElapsed:hover {
+    background: linear-gradient(to bottom, #80aaff, #1a66ff);
+    /* Outer gradient for the border */
+    border: 7px solid #1a66ff;
+    /* Optional: If you want a solid outer border */
+}
+
+#timeElapsed:active {
+    background: #1a66ff;
+    /* Darker background on press */
+}
+
+/*set_volt is set point*/
+#set_volt {
+    position: relative;
+    /* Allows positioning of pseudo-element */
+    padding: 0px;
+    /* Padding inside the box */
+    cursor: pointer;
+    /* Pointer cursor for hover effect */
+    display: inline-block;
+    /* Ensure the box wraps only around the content */
+    border: 1px solid white;
+    /* Temporary border to visually debug */
+    background: linear-gradient(to bottom, #1a66ff, #80aaff);
+    /* Outer gradient for the border */
+    border-radius: 13px;
+    /* Rounded corners for the outer gradient border */
+    box-sizing: border-box;
+    /* Ensure the padding is included in the size */
+    border: 5px solid #6699ff;
+    /* Optional: If you want a solid outer border */
+    transition: background-color 0.3s ease;
+    /* Smooth transition for hover effect */
+    width: 90%;
+    margin-left: 0;
+    /* Ensure no extra space on the left */
+    margin-right: auto;
+    /* Prevent it from being centered */
+    text-align: left;
+    /* Align content inside to the left */
+}
+
+/* Add hover effect */
+#set_volt:hover {
+    background: linear-gradient(to bottom, #80aaff, #1a66ff);
+    /* Outer gradient for the border */
+    border: 5px solid #1a66ff;
+    /* Optional: If you want a solid outer border */
+}
+
+#set_volt:active {
+    background: #1a66ff;
+    /* Darker background on press */
+}
+
+/* HOME screen data in the left column - numbers in large font, descriptions in small font */
+.small-home-text {
+    line-height: 1;
+    margin-top: 0;
+    font-size: .6em;
+    /* Smaller font size relative to the main text */
+    color: white;
+    /* Same color as the main text or customize */
+    font-weight: normal;
+    /* Optional: adjust font weight */
+    line-height: 0em;
+    /* Adjust line height to reduce spacing */
+    /*border: 1px solid white;    /* Optional: If you want a solid outer border */
+}
+
+.large-home-text {
+    font-size: 32px;
+    /* Original size for the 420.0 V text */
+    font-weight: bold;
+    line-height: 0em;
+    /* Adjust line height to reduce spacing */
+    /*border: 1px solid yellow;    /* Optional: If you want a solid outer border */
+}
+
+/********** end of styling the vertical text boxes on the left side of the HOME screen */
+
+
+
+/********** Start of styling for table in the middle of HOME screen */
+.home_middle_container {
+    /* Layout and positioning */
+    display: flex;
+    /* Use Flexbox for layout */
+    flex-direction: column;
+    /* Arrange children in a column */
+    justify-content: center;
+    /* Center children vertically */
+    align-items: flex-start;
+    /* Align children (table) to the left horizontally */
+    position: fixed;
+    /* Fix the container relative to the viewport */
+    top: 55%;
+    left: 50%;
+    transform: translateY(-50%);
+    /* Vertically center the container */
+
+    /* Styling */
+    background-color: transparent;
+    /* Transparent background */
+    color: white;
+    /* Text color white */
+    font-family: Arial, sans-serif;
+    /* Font family Arial */
+    font-size: 12px;
+    /* Font size 12 pixels */
+    font-weight: bold;
+    /* Bold font weight */
+    box-sizing: border-box;
+    /* Include padding and border in element's width and height */
+    padding: 3px;
+    /* Padding inside the container */
+
+    overflow-x: auto;
+    /* Allow horizontal scrolling if needed */
+    height: 90%;
+
+    /*border: 1px solid red;            /* Temporary border to visually debug */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+td {
+    padding: 5px;
+    text-align: left;
+    font-size: 2vw;
+    /* Adjusted font size to be about 35% smaller */
+}
+
+td:first-child {
+    padding-right: 50px;
+    /* Add 100px space after the left column */
+
+    text-align: right;
+    /* align left column (numerics) to the right */
+}
+
+/********** end of styling for table in the middle of the HOME screen */
+
+
+/********** Start of styling for the right side of the HOME screen*/
+.home_right_container {
+    position: fixed;
+    right: 4px;
+    /* Positioned 5% from the right edge */
+    width: 25%;
+    /* Width of the wrapper is 20% of the viewport */
+    height: 85%;
+    /* Height is 80% of the viewport */
+    display: flex;
+    flex-direction: column;
+    /* Align items vertically */
+    justify-content: space-between;
+    z-index: 1;
+    align-items: center;
+    /* Center horizontally */
+    box-sizing: border-box;
+    /* Include padding and border in width and height */
+    /*border: 1px solid yellow; /* Temporary border to visually debug */
+}
+
+/* Image container */
+.logo-container {
+    width: 100%;
+    /* Image container takes full width of the wrapper */
+    margin-top: 10px;
+    margin-right: 30px;
+    display: flex;
+    justify-content: center;
+    /* Center the image horizontally */
+    margin-bottom: 10px;
+    /* Space between image and buttons */
+    /*border: 1px solid white; /* Temporary border to visually debug */
+}
+
+.logo {
+    width: 100%;
+    /* Make the logo width equal to the container */
+    height: auto;
+    /* Maintain aspect ratio */
+    margin-bottom: 2px;
+    /* Space between logo and buttons */
+    object-fit: contain;
+    /* Make sure the logo fits within the defined width */
+    z-index: 100;
+}
+
+.tab_button_container {
+    display: flex;
+    /* Use Flexbox for layout */
+    align-items: center;
+    flex-direction: column;
+    /* Arrange children in a column */
+    justify-content: flex-start;
+    /* Align items to the top, so logo is on top */
+    /* position: fixed; */
+    /* Position the container relative to the viewport */
+    justify-content: center;
+    width: 75%;
+    /* Make the button container fill the width of the wrapper */
+    height: 100%;
+    z-index: 1;
+    margin-top: 0px;
+    /* Space between the logo and the buttons */
+    /*border: 1px solid red; /* Temporary border to visually debug */
+}
+
+.tab-button {
+    /*background-color: #4CAF50;         /* Green background */
+    display: flex;
+    align-items: center;
+    background: linear-gradient(to bottom, #e3840b, #ffcc66);
+    /* Orange gradient */
+    color: white;
+    /* White text */
+    padding: 10px 10px;
+    /* Padding around the text */
+    border: none;
+    /* No border */
+    cursor: pointer;
+    /* Pointer cursor on hover */
+    font-size: 17px;
+    /* Font size */
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    /* Smooth transition on hover */
+    border-radius: 13px;
+    /* Rounded corners */
+    width: 100%;
+    /* Full width button */
+    box-sizing: border-box;
+    /* Ensure the padding is included in the size */
+    border: 5px solid #ffcc66;
+    /* Optional: If you want a solid outer border */
+    margin-top: 5px;
+    height: 65px;
+    /* Fixed height for buttons */
+}
+
+.tab-button:hover {
+    border: 5px solid #e3840b;
+}
+
+
+.tab-button:active {
+    border: 5px solid #e3840b;
+} 
+
+#tab-button-ilock {
+    color: white;
+    padding: 10px 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    animation: color-pulse 1s infinite alternate;
+    border-radius: 13px;
+    width: 100%;
+    box-sizing: border-box;
+    border: 5px solid #f85104;
+    margin-top: 16px;
+    height: 65px;
+}
+
+@keyframes color-pulse {
+    0% {
+        background-color: linear-gradient(to bottom, #e3840b, #ffcc66);
+    }
+
+    100% {
+        background-color: #f3250a;
+    }
+}
+
+.button-image {
+    flex: 1;
+    display: flex;
+    max-width: 50%;
+    justify-content: flex-start;
+    /* horizontal centering */
+    align-items: center;
+    /* vertical centering (optional) */
+    text-align: center;
+    /* text alignment */
+    padding-left: 4px;
+    /* border: 1px solid red; */
+}
+
+.button-text {
+    flex: 1;
+    display: flex;
+    max-width: 50%;
+    justify-content: center;
+    /* horizontal centering */
+    align-items: center;
+    /* vertical centering (optional) */
+    text-align: center;
+    /* text alignment */
+    padding-right: 30px;
+    padding-top: 2px;
+    /* border: 1px solid black; */
+}
+
+/********** end of tab button styling on the right side of the HOME screen*/
+
+
+
+/********** Start Numeric Keypad styling */
+#numericKeypad {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #D2B48C;
+    /* Dark tan background */
+    border: 1px solid #A67B5B;
+    /* Border color that complements the dark tan */
+    padding: 10px;
+    width: auto;
+    /* Adjust width to fit content */
+    z-index: 10000;
+    /* Ensure keypad is on top of other elements */
+}
+
+#numericKeypad div {
+    margin-bottom: 10px;
+    /* Spacing above the input field */
+}
+
+#numericKeypad input[type="text"] {
+    font-size: 32px;
+    /* Increased font size */
+    text-align: center;
+    width: 300px;
+    /* Larger input field */
+    height: 50px;
+    /* Taller input field */
+    background-color: #FFFAF0;
+    /* A lighter tan for the input field for visibility */
+    color: #333;
+    /* Darker text color for contrast */
+    border: 1px solid #A67B5B;
+    /* Border color to match the overall theme */
+}
+
+#numericKeypad button {
+    font-size: 20px;
+    /* Larger text size */
+    /* width: 80px; /* Larger button width */
+    width: 90px;
+    height: 80px;
+    /* Larger button height */
+    /* margin: 5px; /* Adjust margin as needed */
+    margin: 1px;
+    cursor: pointer;
+    border-radius: 10px;
+    /* Rounded corners for buttons */
+    background-color: #A67B5B;
+    /* A complementary darker shade for buttons */
+    color: white;
+    /* White text for contrast */
+    border: none;
+    /* Removing the border for a cleaner look */
+}
+
+/*********** end Numeric Keypad styling */
+
+
+
+/********** Start of timer controls styling */
+#timer-legend {
+    margin-top: 25px;
+    /* Adjust this value to move the legend down */
+}
+
+.form-columns {
+    display: flex;
+    justify-content: space-between;
+}
+
+.left-column,
+.right-column {
+    width: 50%;
+    /* Adjust width to fit columns side by side */
+}
+
+.radio-group label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.input-group {
+    margin-bottom: 1px;
+}
+
+.input-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.input-row label {
+    width: 120px;
+    margin-right: 10px;
+    text-align: right;
+    margin-bottom: 1px;
+}
+
+
+input[type="text"] {
+    flex: 0;
+    padding: 0px;
+    border: 1px solid #FFFFFF;
+    border-radius: 0px;
+    background-color: #CCCCCC;
+    color: #000000;
+    margin-bottom: 10px;
+}
+
+
+input[type="radio"] {
+    margin-right: 10px;
+}
+
+input:disabled {
+    background-color: #999999;
+}
+
+.button-group {
+    display: flex;
+    justify-content: space-between;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #FF6600;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #FF4500;
+}
+
+/********** end of timer controls styling */
+
+
+/********* ANIMATED BORDER STYLING **********/
+.border-container {
+    position: relative;
+    width: 100vw;
+    /* Full viewport width */
+    height: 100vh;
+    /* Full viewport height */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.animated-border {
+    border: 12px solid;
+    /* Set border width and style */
+    position: absolute;
+    /* Position the border absolutely within its parent */
+    top: 0;
+    /* Align to the top of the parent */
+    left: 0;
+    /* Align to the left of the parent */
+    width: 100%;
+    /* Full width of the parent */
+    height: 100%;
+    /* Full height of the parent */
+    box-sizing: border-box;
+    /* Include border and padding in element's total width and height */
+}
+
+
+/* flashing border */
+.border-flashing {
+    animation: borderFlash 0.6s infinite alternate;
+}
+
+@keyframes borderFlash {
+    from {
+        border-color: red;
+    }
+
+    to {
+        border-color: transparent;
+    }
+}
+
+/* solid border color */
+.border-solid {
+    border-color: rgb(31, 255, 31);
+}
+
+.no-border {
+    border-color: #0b1528;
+}
+
+.border-animated-gradient {
+    border-image-slice: 1;
+    animation: gradientAnimation 1.5s linear infinite;
+}
+
+@keyframes gradientAnimation {
+    0% {
+        border-image-source: linear-gradient(45deg, yellow, orange, red);
+    }
+
+    50% {
+        border-image-source: linear-gradient(225deg, yellow, orange, red);
+    }
+
+    100% {
+        border-image-source: linear-gradient(405deg, yellow, orange, red);
+    }
+}
+
+/* BEGINNING OF GRID MENU DEMO */
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    overflow-y: auto;
+    padding-right:40px;
+}
+
+::-webkit-scrollbar {
+  width: 5px; 
+  height: 12px; 
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f100;
+  border-radius: 10px; 
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #1a66ff, #80aaff);
+  border-radius: 10px;
+}
+
+.option-button {
+    background: linear-gradient(to bottom, #1a66ff, #80aaff);
+    border-radius: 13px;
+    box-sizing: border-box;
+    border: 5px solid #6699ff;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    min-height: 90px;
+}
+
+.option-button:hover {
+    background: linear-gradient(to bottom, #80aaff, #1a66ff);
+    border: 5px solid #1a66ff;
+}
+.option-button .label {
+    font-size: 0.9em;
+    color: #a9c6ff;
+}
+
+.option-button .value {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+
+.parameter-menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 0px;
+}
+
+.parameter-description {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    max-width: 300px;
+}
+
+.parameter-details {
+    font-size: 0.9em;
+    color: #a9c6ff;
+    position: sticky;
+    top: 40px;
+}
+
+.parameter-options button,
+.parameter-options input[type=text],
+.parameter-options input[type=range] {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 3px solid #a9c6ff;
+    border-radius: 13px;
+    font-size: 1.2em;
+    min-height: 56px;
+}
+
+.parameter-options input[type=text],
+.parameter-options input[type=range] {
+    font-weight: bold;
+}
+
+.parameter-options input[type=range] {
+    accent-color: #1a66ff;
+}
+
+.unselected {
+    background: linear-gradient(to bottom, #1a66ff, #80aaff);
+    /* Outer gradient for the border */
+    border-radius: 13px;
+    /* Rounded corners for the outer gradient border */
+    box-sizing: border-box;
+    /* Ensure the padding is included in the size */
+    border: 5px solid #6699ff;
+}
+
+.unselected:hover {
+    background: linear-gradient(to bottom, #80aaff, #1a66ff);
+}
+
+.highlight-selected {
+    background: #1056e0;
+    /* Rounded corners for the outer gradient border */
+    font-weight: bold;
+}
+
+.highlight-selected:hover {
+    background: #1a66ff;
+}
+
+.numpad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding-top: 10px;
+    margin-left: 20px;
+    margin-bottom: 10px;
+}
+
+.numpad button {
+    font-size: 1.5em;
+    padding: 15px;
+    border-radius: 5px;
+    margin: 0 -5px;
+}
+
+.parameter-options .enter-button {
+    padding: 15px;
+    width: 90%;
+    font-size: 1.2em;
+    font-weight: bold;
+    background: linear-gradient(to bottom, #1a66ff, #80aaff);
+    /* Outer gradient for the border */
+    border-radius: 13px;
+    /* Rounded corners for the outer gradient border */
+    box-sizing: border-box;
+    /* Ensure the padding is included in the size */
+    border: 5px solid #6699ff;
+    margin-left: 20px;
+}
+
+.back-button {
+    width: 150px;
+    margin-top: 80px;
+    position: fixed;
+    padding: 15px;
+    font-size: 1.2em;
+    border-radius: 13px;
+    color: white;
+    background: linear-gradient(to bottom, #e3840b, #ffcc66);
+    border: 5px solid #ffcc66;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.advanced {
+    background: linear-gradient(to bottom, #e3840b, #ffcc66);
+    font-size: 1.2em;
+    color: white;
+    border: 5px solid #ffcc66;
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.advanced .label {
+    font-size: 1em;
+    color: white;
+}
+
+.status-flex-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    /* border: 2px solid green;  */
+}
+
+.status-buttons {
+    position: fixed;
+    height: 100%;
+    width: 20%;
+    margin-right: 20px;
+    /* border: 2px solid red; */
+}
+
+
+.status-buttons .tab-button {
+    justify-content: center;
+    align-items: center;
+}
+
+
+.status-info {
+    width: 70%;
+    height: 100%;
+    right: 25px;
+    margin-left: 30%;
+    margin-top: -5%;
+    /* border: 2px solid blue; */
+}
+
+.status-tab {
+  display: none; /* Hide all content by default */
+}
+
+.status-tab.active {
+  display: block; /* Show only the div with the .active class */
+}
+
+.status-tab h3 {
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+.status-text-block {
+    padding-left: 20px;
+    margin-bottom: -10px;
+}
+
+.infoScreenButton {
+    position: relative;
+    margin-top: 30px;
+    margin-left: 50px;
+    padding: 18px 30px;
+    align-self: center;
+    background: linear-gradient(to bottom, #1a66ff, #80aaff);
+    border-radius: 13px;
+    box-sizing: border-box;
+    border: 5px solid #6699ff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 17px;
+}
